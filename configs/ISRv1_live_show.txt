@@ -1,0 +1,129 @@
+=== show version | include IOS|uptime|Model ===
+*Dec 31 11:01:14.857: %WEBSERVER-5-LOGIN_PASSED: R0/0: nginx: Login Successful from host 192.168.122.1 by user 'admin' using crypto cipher 'ECDHE-RSA-AES128-GCM-SHA256'��
+
+=== show ip interface brief ===
+
+
+=== show ip ospf neighbor ===
+
+
+=== show ip sla summary ===
+
+
+=== show track brief ===
+
+
+=== show ip route ===
+ISRv1#
+ISRv1#terminal length 0
+ISRv1#
+ISRv1#show version | include IOS|uptime|Model
+Cisco IOS XE Software, Version 16.12.05
+Cisco IOS Software [Gibraltar], Virtual XE Software (X86_64_LINUX_IOSD-UCMK9-M), Version 16.12.5, RELEASE SOFTWARE (fc3)
+Cisco IOS-XE software, Copyright (c) 2005-2021 by cisco Systems, Inc.
+All rights reserved.  Certain components of Cisco IOS-XE software are
+documentation or "License Notice" file accompanying the IOS-XE software,
+or the applicable URL provided on the flyer accompanying the IOS-XE
+ROM: IOS-XE ROMMON
+ISRv1 uptime is 1 minute
+ISRv1#
+ISRv1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       10.10.10.97     YES other  up                    up      
+GigabitEthernet2       192.168.122.111 YES other  up                    up      
+GigabitEthernet3       192.168.1.250   YES other  up                    up      
+GigabitEthernet4       unassigned      YES unset  down                  down    
+GigabitEthernet5       unassigned      YES unset  down                  down    
+GigabitEthernet6       unassigned      YES unset  down                  down    
+Loopback65528          192.168.1.1     YES other  up                    up      
+ISRv1#
+ISRv1#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.10.10       1   FULL/DR         00:00:36    10.10.10.96     GigabitEthernet1
+ISRv1#
+ISRv1#show ip sla summary
+IPSLAs Latest Operation Summary
+Codes: * active, ^ inactive, ~ pending
+All Stats are in milliseconds. Stats with u are in microseconds
+
+ID           Type        Destination       Stats       Return      Last
+                                                       Code        Run 
+-----------------------------------------------------------------------
+*1           icmp-echo   192.168.122.1     RTT=6       OK          2 seconds ago
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+*2           icmp-echo   192.168.1.1       -           Timeout     7 seconds ago
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+
+ISRv1#
+ISRv1#show track brief
+Track Type        Instance                   Parameter        State Last Change
+1     ip sla      1                          reachability     Up    00:00:46
+2     ip sla      2                          reachability     Down  00:01:02
+ISRv1#
+ISRv1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, m - OMP
+       n - NAT, Ni - NAT inside, No - NAT outside, Nd - NAT DIA
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       H - NHRP, G - NHRP registered, g - NHRP registration summary
+       o - ODR, P - periodic downloaded static route, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is 192.168.122.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [10/0] via 192.168.122.1
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.10.10.96/31 is directly connected, GigabitEthernet1
+L        10.10.10.97/32 is directly connected, GigabitEthernet1
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, GigabitEthernet3
+L        192.168.1.250/32 is directly connected, GigabitEthernet3
+      192.168.122.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.122.0/24 is directly connected, GigabitEthernet2
+L        192.168.122.111/32 is directly connected, GigabitEthernet2
+ISRv1#
+ISRv1#
+
+=== show ip nat statistics ===
+show ip nat statistics
+Total active translations: 17 (0 static, 17 dynamic; 17 extended)
+Outside interfaces:
+  GigabitEthernet2, GigabitEthernet3
+Inside interfaces: 
+  GigabitEthernet1
+Hits: 13  Misses: 17
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 1] route-map NAT-VF interface GigabitEthernet3 refcount 3
+[Id: 2] route-map NAT-WE interface GigabitEthernet2 refcount 14
+nat-limit statistics:
+ max entry: max allowed 0, used 0, missed 0
+In-to-out drops: 0  Out-to-in drops: 0
+Pool stats drop: 0  Mapping stats drop: 0
+Port block alloc fail: 0
+IP alias add fail: 0
+Limit entry add fail: 0
+Outside global interfaces count: 2
+ISRv1#
+ISRv1#
+*Dec 31 11:01:33.653: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: admin] [Source: LOCAL] [localport: 0] at 11:01:33 UTC Thu Dec 31 2026
+
+=== show sdwan system status | include state|personality|system-ip|site-id|organization ===
+show sdwan system status | include state|personality|system-ip|site-id|$system status | include state|personality|system-ip|site-id|o         rganizatitus | include state|personality|system-ip|site-id|organizatio         n
+System state:            GREEN. All daemons up
+System FIPS state:       Disabled
+CPU states:              39.42% user,   32.61% system,   24.34% idle
+ISRv1#
+ISRv1#
