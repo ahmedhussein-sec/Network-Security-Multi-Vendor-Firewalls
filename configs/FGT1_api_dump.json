@@ -6148,15 +6148,17 @@
         "diffserv": "disable",
         "diffservcode": "000000",
         "protocol": 0,
-        "src-name": "Lab Network",
+        "src-name": "",
         "src-name6": "",
-        "src-addr-type": "name",
+        "src-addr-type": "subnet",
         "src-end-ip6": "::",
+        "src-subnet": "0.0.0.0 0.0.0.0",
         "src-port": 0,
-        "dst-name": "RA_IPSEC_POOL",
+        "dst-name": "",
         "dst-name6": "",
-        "dst-addr-type": "name",
+        "dst-addr-type": "subnet",
         "dst-end-ip6": "::",
+        "dst-subnet": "0.0.0.0 0.0.0.0",
         "dst-port": 0
       }
     ]
