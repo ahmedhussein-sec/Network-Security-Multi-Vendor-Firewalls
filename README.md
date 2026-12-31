@@ -119,12 +119,19 @@ Completely **removed SSL-VPN** on `FGT-HQ-1` (deleted policy `#7 SSL VPN to Lab`
 | **Authentication** | `Pre-Shared Key` + `XAuth` | PSK `<REDACTED>` · Group `RA-VPN-Users` (`WinServer-LDAP` + `ahmed` + `vpnadmin`) |
 | **IKE Version / Mode** | `IKEv1` · `Aggressive Mode` | NAT-Traversal & DPD (`on-idle`) enabled |
 | **Phase 1 / Phase 2** | `DES / SHA1` · `DH Group 14` | PFS enabled · lifetime `86400s` / `43200s` |
-| **Assigned IP Pool / DNS** | `10.212.134.100–120` · DNS `10.10.10.66` | Exact Split-Tunnel (`RA-VPN-P2`): **`10.10.10.0/24` ↔ `RA_IPSEC_POOL`** (no `0.0.0.0/0`) |
+| **Assigned IP Pool / DNS** | `10.212.134.100–120` · DNS `10.10.10.66` | Split-Tunnel: `10.10.10.0/24` (dialup `RA-VPN-P2` narrowed by `ipv4-split-include` & policy #8; S2S `Branch-VPN` stays exact `/29`) |
 | **Firewall Policy** | `RA-IPsec-to-Lab` | `RA-VPN-IPsec → port2/port4/port3`, `ACCEPT`, `NAT Enabled`, `logtraffic all` |
 
+### FortiClient VPN 7.0.14 GUI — Parameters, Before & After Connecting
+
 <table>
-<tr><td><img src='screenshots/fgt1_16_ra_ipsec_detail.png' width='100%' alt='RA-VPN-IPsec Config'><br><sub><b>FGT-HQ-1 RA-VPN-IPsec</b> — Dialup User, Mode Config, Split-Tunnel Lab Network</sub></td><td><img src='screenshots/fgt1_06_ipsec_tunnels.png' width='100%' alt='FGT1 IPsec Tunnels'><br><sub><b>FGT-HQ-1 IPsec Tunnels</b> — Branch-VPN (S2S) + RA-VPN-IPsec (Dialup)</sub></td></tr>
+<tr><td><img src='screenshots/win10_fc_parameters.png' width='100%' alt='FortiClient Parameters'><br><sub><b>Basic Parameters</b> — IPsec VPN, GW <code>10.10.10.117</code>, PSK, XAuth <code>ahmed</code></sub></td><td><img src='screenshots/win10_fc_phase1.png' width='100%' alt='FortiClient Phase 1'><br><sub><b>Phase 1 Parameters</b> — DES/SHA1, DH 14, 86400s, DPD, NAT-T</sub></td></tr>
+<tr><td><img src='screenshots/win10_fc_phase2.png' width='100%' alt='FortiClient Phase 2'><br><sub><b>Phase 2 Parameters</b> — DES/SHA1</sub></td><td><img src='screenshots/fgt1_16_ra_ipsec_detail.png' width='100%' alt='RA-VPN-IPsec Config'><br><sub><b>FGT-HQ-1 Side</b> — Mode Config, Pool <code>.100–120</code>, Split-Tunnel</sub></td></tr>
+<tr><td><img src='screenshots/win10_fc_before.png' width='100%' alt='FortiClient Before Connecting'><br><sub><b>Before Connecting</b> — <code>RA-VPN-IPsec</code> ready to dial</sub></td><td><img src='screenshots/win10_fc_connected.png' width='100%' alt='FortiClient Connected'><br><sub><b>LIVE Connected</b> — Green encrypted tunnel (<code>Duration 00:01:31</code>)</sub></td></tr>
+<tr><td colspan='2'><img src='screenshots/fgt1_06_ipsec_tunnels.png' width='75%' alt='FGT1 IPsec Tunnels'><br><sub><b>FGT-HQ-1 Monitor</b> — <code>Branch-VPN</code> (<b>Up</b>) + <code>RA-VPN-IPsec</code> (<b>1 dialup connection</b>)</sub></td></tr>
 </table>
+
+> **Portable GNS3 Project:** Download [`gns3-project/Network Security with Multi-Vendor Firewalls.gns3`](gns3-project/) (`256 KB`, zero disk images / zero plaintext secrets).
 
 ---
 

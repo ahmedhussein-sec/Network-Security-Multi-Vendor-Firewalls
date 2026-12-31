@@ -113,7 +113,7 @@
     <div class="kpi-grid">
       <div class="kpi"><div class="num">47</div><div class="lbl">Total GNS3 Nodes</div></div>
       <div class="kpi"><div class="num">52</div><div class="lbl">Active Topology Links</div></div>
-      <div class="kpi"><div class="num">36</div><div class="lbl">Real Live Screenshots</div></div>
+      <div class="kpi"><div class="num">42</div><div class="lbl">Real Live Screenshots</div></div>
       <div class="kpi"><div class="num">A–P HA</div><div class="lbl">FortiGate 7.0.9 Cluster</div></div>
       <div class="kpi"><div class="num">PA-VM1</div><div class="lbl">PAN-OS 10.1.0 (Area 8)</div></div>
       <div class="kpi"><div class="num">0 Wildcards</div><div class="lbl">Exact Phase 2 Subnets</div></div>
@@ -420,18 +420,56 @@
           <tr><td><strong>Authentication Method</strong></td><td><code>Pre-Shared Key</code> + <code>XAuth</code></td><td>PSK configured on <code>RA-VPN-IPsec</code>; User: <code>ahmed</code> (or AD <code>sec.lab</code> user via LDAP)</td></tr>
           <tr><td><strong>IKE Version / Mode</strong></td><td><code>IKEv1</code> · <code>Aggressive Mode</code></td><td>NAT-Traversal &amp; DPD enabled</td></tr>
           <tr><td><strong>Phase 1 / Phase 2 Proposal</strong></td><td><code>DES / SHA1</code> · <code>DH Group 14</code></td><td>PFS enabled, lifetime <code>86400s</code> / <code>43200s</code> (matches <code>vm_eval</code>)</td></tr>
-          <tr><td><strong>Assigned IP Pool / DNS</strong></td><td><code>10.212.134.100–120</code> · DNS <code>10.10.10.66</code></td><td>Exact Split-Tunnel: <code>10.10.10.0/24</code> (no <code>0.0.0.0/0</code>)</td></tr>
+          <tr><td><strong>Assigned IP Pool / DNS</strong></td><td><code>10.212.134.100–120</code> · DNS <code>10.10.10.66</code></td><td>Split-Tunnel: <code>10.10.10.0/24</code> (dialup <code>RA-VPN-P2</code> narrowed by <code>ipv4-split-include</code> &amp; policy #8; S2S <code>Branch-VPN</code> stays exact <code>/29</code>)</td></tr>
           <tr><td><strong>Firewall Policy</strong></td><td><code>RA-IPsec-to-Lab</code></td><td><code>RA-VPN-IPsec → port2/port4/port3</code>, <code>RA_IPSEC_POOL → HQ DMZ/HQ LAN/Branch LAN/Lab</code>, NAT &amp; logging enabled</td></tr>
         </tbody>
       </table>
-      <h3>Live Proof — Both Phase 2 SAs <code>UP</code> (2026-12-31)</h3>
+      <h3>FortiClient VPN 7.0.14 GUI — Parameters, Before &amp; Connected (LIVE)</h3>
       <div class="shot-grid">
-        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_06_ipsec_tunnels.png', "FGT-HQ-1 \u2014 Branch-VPN LIVE UP (green arrow) bound to OUTSIDE (port3)")">
+        <figure class="shot-card" onclick="openLightbox('screenshots/win10_fc_parameters.png', "FortiClient VPN 7.0.14 \u2014 Basic Parameters (IPsec VPN, GW 10.10.10.117, PSK, XAuth ahmed)")">
       <div class="shot-img-wrap">
-        <img src="screenshots/fgt1_06_ipsec_tunnels.png" alt="FGT-HQ-1 — Branch-VPN LIVE UP (green arrow) bound to OUTSIDE (port3)" loading="lazy">
+        <img src="screenshots/win10_fc_parameters.png" alt="FortiClient VPN 7.0.14 — Basic Parameters (IPsec VPN, GW 10.10.10.117, PSK, XAuth ahmed)" loading="lazy">
         <div class="zoom-hint">Click to zoom</div>
       </div>
-      <figcaption><span class="fig-tag">FGT1 UP</span>FGT-HQ-1 — Branch-VPN LIVE UP (green arrow) bound to OUTSIDE (port3)</figcaption>
+      <figcaption><span class="fig-tag">PARAMETERS</span>FortiClient VPN 7.0.14 — Basic Parameters (IPsec VPN, GW 10.10.10.117, PSK, XAuth ahmed)</figcaption>
+    </figure>
+        <figure class="shot-card" onclick="openLightbox('screenshots/win10_fc_phase1.png', "FortiClient VPN 7.0.14 \u2014 Phase 1 Parameters (DES/SHA1, DH Group 14, 86400s, DPD, NAT-T)")">
+      <div class="shot-img-wrap">
+        <img src="screenshots/win10_fc_phase1.png" alt="FortiClient VPN 7.0.14 — Phase 1 Parameters (DES/SHA1, DH Group 14, 86400s, DPD, NAT-T)" loading="lazy">
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <figcaption><span class="fig-tag">PHASE 1</span>FortiClient VPN 7.0.14 — Phase 1 Parameters (DES/SHA1, DH Group 14, 86400s, DPD, NAT-T)</figcaption>
+    </figure>
+        <figure class="shot-card" onclick="openLightbox('screenshots/win10_fc_phase2.png', "FortiClient VPN 7.0.14 \u2014 Phase 2 Parameters (DES/SHA1)")">
+      <div class="shot-img-wrap">
+        <img src="screenshots/win10_fc_phase2.png" alt="FortiClient VPN 7.0.14 — Phase 2 Parameters (DES/SHA1)" loading="lazy">
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <figcaption><span class="fig-tag">PHASE 2</span>FortiClient VPN 7.0.14 — Phase 2 Parameters (DES/SHA1)</figcaption>
+    </figure>
+        <figure class="shot-card" onclick="openLightbox('screenshots/win10_fc_before.png', "FortiClient VPN 7.0.14 \u2014 Before Connecting (RA-VPN-IPsec, User ahmed)")">
+      <div class="shot-img-wrap">
+        <img src="screenshots/win10_fc_before.png" alt="FortiClient VPN 7.0.14 — Before Connecting (RA-VPN-IPsec, User ahmed)" loading="lazy">
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <figcaption><span class="fig-tag">BEFORE</span>FortiClient VPN 7.0.14 — Before Connecting (RA-VPN-IPsec, User ahmed)</figcaption>
+    </figure>
+        <figure class="shot-card" onclick="openLightbox('screenshots/win10_fc_connected.png', "FortiClient VPN 7.0.14 \u2014 LIVE VPN Connected (RA-VPN-IPsec, green encrypted tunnel)")">
+      <div class="shot-img-wrap">
+        <img src="screenshots/win10_fc_connected.png" alt="FortiClient VPN 7.0.14 — LIVE VPN Connected (RA-VPN-IPsec, green encrypted tunnel)" loading="lazy">
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <figcaption><span class="fig-tag">CONNECTED</span>FortiClient VPN 7.0.14 — LIVE VPN Connected (RA-VPN-IPsec, green encrypted tunnel)</figcaption>
+    </figure>
+      </div>
+      <h3>Live Proof — S2S &amp; Remote Access IPsec <code>UP</code> (2026-12-31)</h3>
+      <div class="shot-grid">
+        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_06_ipsec_tunnels.png', "FGT-HQ-1 \u2014 Branch-VPN (Up) + RA-VPN-IPsec (1 dialup connection) LIVE UP")">
+      <div class="shot-img-wrap">
+        <img src="screenshots/fgt1_06_ipsec_tunnels.png" alt="FGT-HQ-1 — Branch-VPN (Up) + RA-VPN-IPsec (1 dialup connection) LIVE UP" loading="lazy">
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <figcaption><span class="fig-tag">FGT1 UP</span>FGT-HQ-1 — Branch-VPN (Up) + RA-VPN-IPsec (1 dialup connection) LIVE UP</figcaption>
     </figure>
         <figure class="shot-card" onclick="openLightbox('screenshots/pa_07_ipsec_tunnels.png', "PA-VM1 \u2014 HQ-VPN LIVE UP (green Tunnel Info + IKE Info + tunnel.1)")">
       <div class="shot-img-wrap">
