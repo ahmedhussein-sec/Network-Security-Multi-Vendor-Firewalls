@@ -143,6 +143,14 @@ Central identity and logging hub (`10.10.10.66`) running **AD DS (`NTDS`/`ADWS`)
 > - **NPS RADIUS clients updated:** Removed stale `C8K1` (`.158`) and old `R3` (`.114`); added **`R3 = 10.10.10.113`** and **`ISRv1 = 10.10.10.97`** (`Enabled: True`).
 > - **AD & IIS:** `NetAdmins` = `Administrator`, `admin`, `Ahmed`; IIS `Default Web Site` & `SecLab-Website` both `Started`.
 
+### Windows 10 x64 Admin Workstation (`DESKTOP-EVUL5J4` · `10.10.10.35`)
+
+<table>
+<tr><td><img src='screenshots/win10_01_desktop.png' width='100%' alt='Win10 Desktop'><br><sub><b>Win10 Desktop</b> — Area 4 (stale Sophos shortcut removed)</sub></td><td><img src='screenshots/win10_03_ipsec_audit.png' width='100%' alt='Win10 IPsec Audit'><br><sub><b>Live Audit</b> — <code>DESKTOP-EVUL5J4</code> (<code>10.10.10.35</code>), <code>FortiClient 7.0.14</code> <code>RA-VPN-IPsec</code>, zero SSL-VPN</sub></td></tr>
+</table>
+
+> **Live Audit Verified ([`configs/Win10_live_audit.txt`](configs/Win10_live_audit.txt)):** `FortiClient VPN 7.0.14.0585` · `RA-VPN-IPsec` (`10.10.10.117`, IKEv1 Aggressive, DH14, DES/SHA1, XAuth `ahmed`) · **0 SSL-VPN tunnels**.
+
 ---
 
 ## 8. Cisco `ISRv1` SD-WAN & Routers
