@@ -1,0 +1,9 @@
+*.qcow2
+*.vmdk
+*.nvram
+*.bak*
+*.lck
+*.log
+*_full_backup.conf
+_archive_sophos/
+.DS_Store
