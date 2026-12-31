@@ -1,9 +1,43 @@
-﻿=== HOST & DOMAIN ===
-WIN2022-DC
+﻿=== NPS / RADIUS CLIENTS (FIXED 2026-12-31) ===
 
-Name       Domain  PartOfDomain TotalPhysicalMemory
-----       ------  ------------ -------------------
-WIN2022-DC sec.lab         True          2146877440
+Name  Address      Enabled
+----  -------      -------
+R3    10.10.10.113    True
+ISRv1 10.10.10.97     True
+
+
+
+=== KEY SERVICES (ALL 8) ===
+
+Name           Status StartType
+----           ------ ---------
+ADWS          Running Automatic
+DNS           Running Automatic
+Fortinet_FSAE Running Automatic
+IAS           Running Automatic
+Netlogon      Running Automatic
+NTDS          Running Automatic
+W32Time       Running Automatic
+W3SVC         Running Automatic
+
+
+
+=== AD GROUP NetAdmins ===
+
+Name          SamAccountName
+----          --------------
+Administrator Administrator 
+admin         admin         
+Ahmed         Ahmed         
+
+
+
+=== IIS WEBSITES ===
+
+name             state   bindings                                               
+----             -----   --------                                               
+Default Web Site Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
+SecLab-Website   Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
 
 
 
@@ -35,62 +69,4 @@ Ethernet adapter Ethernet0:
                                        10.10.10.66
                                        127.0.0.1
    NetBIOS over Tcpip. . . . . . . . : Enabled
-
-=== KEY SERVICES ===
-
-Name           Status StartType
-----           ------ ---------
-ADWS          Running Automatic
-DNS           Running Automatic
-Fortinet_FSAE Running Automatic
-IAS           Stopped Automatic
-Netlogon      Running Automatic
-NTDS          Running Automatic
-W32Time       Running Automatic
-W3SVC         Running Automatic
-
-
-
-=== AD GROUP NetAdmins ===
-
-Name          SamAccountName ObjectClass
-----          -------------- -----------
-Administrator Administrator  user       
-admin         admin          user       
-Ahmed         Ahmed          user       
-
-
-
-=== NPS RADIUS CLIENTS ===
-
-Name Address      Enabled
----- -------      -------
-R3   10.10.10.114    True
-C8K1 10.10.10.158    True
-
-
-
-=== IIS WEBSITES ===
-
-name             state   bindings                                               
-----             -----   --------                                               
-Default Web Site Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
-SecLab-Website   Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
-
-
-
-=== LISTENING PORTS ===
-
-LocalAddress LocalPort
------------- ---------
-10.10.10.66         53
-::                  80
-0.0.0.0            389
-::                 443
-::                 636
-::                3389
-::                8000
-::                8080
-
-
 
