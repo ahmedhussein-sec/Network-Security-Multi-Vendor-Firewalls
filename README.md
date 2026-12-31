@@ -94,6 +94,17 @@ Replaced `SophosXG1` on **2026-12-28**. Out-of-band management is isolated on `1
 | `FGT1 ↔ PA-VM1` | `10.10.10.117 ↔ 10.10.10.121` | IKEv2 (PSK + DPD) | `Branch-LAN` | `10.10.10.88/29` | `10.10.10.72/29` | DES/SHA1, DH14 | **UP** |
 | `R2 ↔ R11` | `10.10.10.109 ↔ 10.10.10.111` | IKEv1 (PSK) | `ACL-VPN-R2-R11` | `10.10.10.48/29` | `10.10.10.80/29` | AES-256/SHA-256, DH14, PFS14 | Configured |
 
+### Strict Tunnel-Only Enforcement (Zero Cleartext Fallback)
+
+Both firewalls explicitly **DENY** cleartext inter-site routing outside the IPsec tunnel in **both directions** and include high-distance **blackhole / discard** backup routes:
+
+- **`FGT-HQ-1`:** Policies `#9 Block-ClearText-Branch-Out` (`port2/port4 → port3`) and `#10 Block-ClearText-Branch-In` (`port3 → port2/port4`) sit at the **very top** above `Web Server VIP` and `Internal Access` (logging enabled). Static route `#4` blackholes `10.10.10.72/29` (`distance 254`) if `Branch-VPN` goes down.
+- **`PA-VM1`:** Security rules `Deny-ClearText-HQ-Out` (`IN → OUT`, `Branch-LAN → HQ-DMZ/HQ-LAN`) and `Deny-ClearText-HQ-In` (`OUT → IN`, `HQ-DMZ/HQ-LAN → Branch-LAN`) sit **above** `Admin-A4-to-Branch` and `Branch-to-Lab-Services` (`log-end: yes`). Backup static routes `HQ-DMZ-Blackhole` & `HQ-LAN-Blackhole` (`nexthop: discard`, `metric 254`) prevent fallback to `0.0.0.0/0` if `tunnel.1` drops.
+
+<table>
+<tr><td><img src='screenshots/fgt1_03_static_routes.png' width='100%' alt='FGT1 Static Routes'><br><sub><b>FGT-HQ-1 Static Routes</b> — Branch LAN via Branch-VPN + backup Blackhole (dist 254)</sub></td><td><img src='screenshots/pa_06_virtual_routers.png' width='100%' alt='PA-VM1 Virtual Router'><br><sub><b>PA-VM1 Virtual Router</b> — HQ-DMZ/LAN via tunnel.1 + discard backup routes (metric 254)</sub></td></tr>
+</table>
+
 ---
 
 ## 6. Remote Access IPsec VPN (`RA-VPN-IPsec` & FortiClient)
@@ -138,7 +149,9 @@ Central identity and logging hub (`10.10.10.66`) running **AD DS (`NTDS`/`ADWS`)
 All 11 router startup configs, 13 VPCS configs, and live `show` outputs from `R8` and `R9` are stored under [`configs/`](configs/).
 
 - **Core OSPF Verified (`R9`):** `FULL/BDR` to `R8` (`8.8.8.8`) and `FULL/-` to `FGT1` (`10.10.10.117`).
-- **`ISRv1` Edge:** Dual-WAN NAT overload (`WE` `Gi2` + `Vodafone` `Gi3`), IP SLA failover, OSPF Area 0 `default-information originate`.
+- **`ISRv1` Edge:** Dual-WAN NAT overload (`WE` `Gi2` + `Vodafone` `Gi3`), IP SLA failover, OSPF Area 0 `default-information originate` (`FULL/DR` to `R10`).
+
+<p align='center'><img src='screenshots/isrv1_01_dashboard.png' width='80%' alt='ISRv1 WebUI Dashboard'><br><sub><b>Cisco ISRv1 (16.12.5) WebUI Dashboard</b> — CPU, Memory (Healthy), FlashMemory (78.96% Free) &amp; System Info</sub></p>
 
 ---
 
