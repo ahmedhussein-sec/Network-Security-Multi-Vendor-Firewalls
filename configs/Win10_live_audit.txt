@@ -1,0 +1,91 @@
+﻿=== WIN10 LIVE AUDIT (2026-12-31) ===
+Host: DESKTOP-EVUL5J4
+User: desktop-evul5j4\ahmed
+=== IPCONFIG /ALL ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-EVUL5J4
+   Primary Dns Suffix  . . . . . . . : sec.lab
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : sec.lab
+
+Ethernet adapter Ethernet 2:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Fortinet SSL VPN Virtual Ethernet Adapter
+   Physical Address. . . . . . . . . : 00-09-0F-AA-00-01
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Unknown adapter OpenVPN Wintun:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Wintun Userspace Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : sec.lab
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-90-67-41
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::25c5:e4e0:5906:b98%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.10.10.35(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.248
+   Default Gateway . . . . . . . . . : 10.10.10.33
+   DHCPv6 IAID . . . . . . . . . . . : 100666409
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-A8-B4-A5-00-0C-29-90-67-41
+   DNS Servers . . . . . . . . . . . : 10.10.10.66
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Unknown adapter OpenVPN TAP-Windows6:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : TAP-Windows Adapter V9
+   Physical Address. . . . . . . . . : 00-FF-B6-90-AB-A4
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Fortinet Virtual Ethernet Adapter (NDIS 6.30)
+   Physical Address. . . . . . . . . : 00-09-0F-FE-00-01
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+=== FORTICLIENT VERSION ===
+
+DisplayName     DisplayVersion
+-----------     --------------
+FortiClient VPN 7.0.14.0585   
+
+
+
+=== SSL-VPN TUNNELS BEFORE:  ===
+=== SSL-VPN TUNNELS AFTER:   (REMOVED!) ===
+=== IPSEC TUNNELS BEFORE:    ===
+=== IPSEC TUNNELS AFTER:    RA-VPN-IPsec ===
+
+
+RemoteGW   : 10.10.10.117
+IKEVersion : 1
+Mode       : aggressive
+DHGroup    : 14
+Proposal   : DES|SHA1
+XAuth      : 1
+UserName   : ahmed
+
+
+
+
