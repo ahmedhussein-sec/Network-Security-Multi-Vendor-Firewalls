@@ -65,7 +65,7 @@ A hands-on enterprise network security lab built in **GNS3** and **VMware Workst
 <tr><td><img src='screenshots/fgt1_12_ha_primary.png' width='100%' alt='FGT1 HA Primary'><br><sub><b>FGT-HQ-1 HA Monitor</b> — Primary (Priority 200), Synchronized</sub></td><td><img src='screenshots/fgt2_02_ha_standby.png' width='100%' alt='FGT2 HA Standby'><br><sub><b>FGT-HQ-2 HA Monitor</b> — Standby (Priority 100), Synchronized</sub></td></tr>
 <tr><td><img src='screenshots/fgt1_14_ha_config.png' width='100%' alt='HA Cluster Config'><br><sub><b>HA Cluster Settings</b> — Active-Passive, session pickup, dual heartbeats</sub></td><td><img src='screenshots/fgt1_01_dashboard.png' width='100%' alt='FGT1 Dashboard'><br><sub><b>FGT-HQ-1 Dashboard</b> — HA: Primary, v7.0.9 build0444</sub></td></tr>
 <tr><td><img src='screenshots/fgt1_02_interfaces.png' width='100%' alt='FGT1 Interfaces'><br><sub><b>FGT-HQ-1 Interfaces</b> — INSIDE, OUTSIDE, DMZ-WinServer, HA-MGMT</sub></td><td><img src='screenshots/fgt1_15_ospf.png' width='100%' alt='FGT1 OSPF'><br><sub><b>OSPF Area 0.0.0.6</b> — MD5 auth, neighbor 10.10.10.116 (R9)</sub></td></tr>
-<tr><td><img src='screenshots/fgt1_04_firewall_policies.png' width='100%' alt='FGT1 Policies'><br><sub><b>Firewall Policies</b> — S2S VPN, active RA-IPsec-to-Lab, legacy SSL disabled</sub></td><td><img src='screenshots/fgt1_09_ldap_servers.png' width='100%' alt='FGT1 LDAP'><br><sub><b>LDAP Integration</b> — WinServer-LDAP (10.10.10.66:389, dc=sec,dc=lab)</sub></td></tr>
+<tr><td><img src='screenshots/fgt1_04_firewall_policies.png' width='100%' alt='FGT1 Policies'><br><sub><b>Firewall Policies</b> — Strict tunnel-only DENY rules, S2S VPN, active RA-IPsec-to-Lab (SSL-VPN removed)</sub></td><td><img src='screenshots/fgt1_09_ldap_servers.png' width='100%' alt='FGT1 LDAP'><br><sub><b>LDAP Integration</b> — WinServer-LDAP (10.10.10.66:389, dc=sec,dc=lab)</sub></td></tr>
 </table>
 
 ---
@@ -74,7 +74,8 @@ A hands-on enterprise network security lab built in **GNS3** and **VMware Workst
 
 Replaced `SophosXG1` on **2026-12-28**. Out-of-band management is isolated on `192.168.122.103/24` (HTTPS only, `permitted-ip 192.168.122.0/24`).
 
-- **Data Interfaces:** `ethernet1/1` (`10.10.10.121/31`, `OUT`, OSPF Area 8 MD5), `ethernet1/2` (`10.10.10.73/29`, `IN`, passive), `tunnel.1` (`VPN`)
+- **Data Interfaces & OSPF:** `ethernet1/1` (`10.10.10.121/31`, `OUT`, **OSPF Area `0.0.0.8` MD5 `FULL` with `R8` `8.8.8.8`**), `ethernet1/2` (`10.10.10.73/29`, `IN`, passive), `tunnel.1` (`VPN`)
+- **Static Routes (5):** `0.0.0.0/0` via `R8` (`10.10.10.120`, since `R8` sends no OSPF default route), `10.10.10.64/29` & `.88/29` via `tunnel.1` (metric `10` to beat OSPF AD `110` and force encryption), plus floating `discard` backups (metric `254`).
 - **Exact Security Policies:** Removed legacy `any → any` rules; replaced with 7 App-ID rules with `log-end` enabled.
 - **NAT Policies:** Explicit `No-NAT` for encrypted VPN & internal `10.10.10.0/24` lab traffic, plus DIPP PAT (`NAT-Branch-Outbound-DIPP`) for outbound Internet.
 
@@ -102,18 +103,18 @@ Both firewalls explicitly **DENY** cleartext inter-site routing outside the IPse
 - **`PA-VM1`:** Security rules `Deny-ClearText-HQ-Out` (`IN → OUT`, `Branch-LAN → HQ-DMZ/HQ-LAN`) and `Deny-ClearText-HQ-In` (`OUT → IN`, `HQ-DMZ/HQ-LAN → Branch-LAN`) sit **above** `Admin-A4-to-Branch` and `Branch-to-Lab-Services` (`log-end: yes`). Backup static routes `HQ-DMZ-Blackhole` & `HQ-LAN-Blackhole` (`nexthop: discard`, `metric 254`) prevent fallback to `0.0.0.0/0` if `tunnel.1` drops.
 
 <table>
-<tr><td><img src='screenshots/fgt1_03_static_routes.png' width='100%' alt='FGT1 Static Routes'><br><sub><b>FGT-HQ-1 Static Routes</b> — Branch LAN via Branch-VPN + backup Blackhole (dist 254)</sub></td><td><img src='screenshots/pa_06_virtual_routers.png' width='100%' alt='PA-VM1 Virtual Router'><br><sub><b>PA-VM1 Virtual Router</b> — HQ-DMZ/LAN via tunnel.1 + discard backup routes (metric 254)</sub></td></tr>
+<tr><td><img src='screenshots/fgt1_03_static_routes.png' width='100%' alt='FGT1 Static Routes'><br><sub><b>FGT-HQ-1 Static Routes</b> — Branch LAN via Branch-VPN + backup Blackhole (dist 254)</sub></td><td><img src='screenshots/pa_06_virtual_routers.png' width='100%' alt='PA-VM1 Virtual Router'><br><sub><b>PA-VM1 Virtual Router</b> — OSPF FULL (Neighbor Count: 1) + 5 static routes (Default, IPsec, Blackhole)</sub></td></tr>
 </table>
 
 ---
 
 ## 6. Remote Access IPsec VPN (`RA-VPN-IPsec` & FortiClient)
 
-Migrated remote access from **SSL-VPN** (`port3:10443`, now **disabled**) to **IPsec Dialup Remote Access (`RA-VPN-IPsec`)** so modern **FortiClient 7.4.7** connects cleanly without hitting FortiOS 7.0.9 `vm_eval`'s TLS 1.0 restriction.
+Completely **removed SSL-VPN** on `FGT-HQ-1` (deleted policy `#7 SSL VPN to Lab`, deleted group `SSL-VPN-Users`, cleared `vpn.ssl/settings` bindings & disabled `full-access` portal) and replaced it with **IPsec Dialup Remote Access (`RA-VPN-IPsec`)** so modern **FortiClient 7.4.7** connects cleanly without hitting FortiOS 7.0.9 `vm_eval`'s TLS 1.0 restriction.
 
 | FortiClient Setting | Value | Notes |
 |---|---|---|
-| **VPN Type** | `IPsec VPN` | Replaces legacy SSL-VPN (disabled) |
+| **VPN Type** | `IPsec VPN` | Replaces legacy SSL-VPN (completely removed) |
 | **Remote Gateway** | `10.10.10.117` | `FGT-HQ-1` `OUTSIDE (port3)` |
 | **Authentication** | `Pre-Shared Key` + `XAuth` | PSK `<REDACTED>` · Group `RA-VPN-Users` (`WinServer-LDAP` + `ahmed` + `vpnadmin`) |
 | **IKE Version / Mode** | `IKEv1` · `Aggressive Mode` | NAT-Traversal & DPD (`on-idle`) enabled |

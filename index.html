@@ -156,7 +156,7 @@
           <tr><td><strong>Area 2 ↔ Area 3</strong></td><td><code>R2</code>, <code>R11</code>, <code>PC1</code>, <code>PC11</code></td><td><code>.48/29</code> ↔ <code>.80/29</code> · uplinks <code>.108/31</code>, <code>.110/31</code></td><td>IOS Site-to-Site IPsec VPN (AES-256 / SHA-256 / DH14 / PFS14)</td></tr>
           <tr><td><strong>Area 4 (Mgmt/AAA)</strong></td><td><code>R3</code>, <code>S4</code>, <code>Win10</code></td><td>LAN <code>10.10.10.32/29</code> (<code>Win10</code> .35) · uplink <code>.112/31</code></td><td>Centralized RADIUS login (<code>R3</code> → <code>10.10.10.66:1812</code>)</td></tr>
           <tr><td><strong>Area 5</strong></td><td><code>R4</code>, <code>S1</code>, <code>PC2</code></td><td>LAN <code>10.10.10.56/29</code> (.57/.58) · uplink <code>.114/31</code></td><td>Direct link <code>R4[Fa0/0] ↔ S1[e0/0]</code>, OSPF Area 5 MD5</td></tr>
-          <tr><td><strong>Area 6 (HQ NGFW)</strong></td><td><code>FGT1</code>, <code>FGT2</code>, <code>S7</code>, <code>WinServer</code>, <code>SW-FGT-IN</code>, <code>PC12</code></td><td>DMZ <code>.64/29</code> (<code>WinServer</code> .66) · IN <code>.88/29</code> (<code>PC12</code> .90) · OUT <code>.116/31</code></td><td>FortiGate 7.0.9 A-P HA, LDAP, FSSO, IPsec, SSL-VPN, Syslog, NTP</td></tr>
+          <tr><td><strong>Area 6 (HQ NGFW)</strong></td><td><code>FGT1</code>, <code>FGT2</code>, <code>S7</code>, <code>WinServer</code>, <code>SW-FGT-IN</code>, <code>PC12</code></td><td>DMZ <code>.64/29</code> (<code>WinServer</code> .66) · IN <code>.88/29</code> (<code>PC12</code> .90) · OUT <code>.116/31</code></td><td>FortiGate 7.0.9 A-P HA, LDAP, FSSO, IPsec S2S + RA-IPsec, Syslog, NTP</td></tr>
           <tr><td><strong>Area 7 (L2 Sec)</strong></td><td><code>R5</code>, <code>S2</code>, <code>S3</code>, <code>S6</code>, <code>PC3</code>, <code>PC4</code></td><td>V10 <code>.16/29</code> · V20 <code>.24/29</code> · V99 <code>192.168.99.0/24</code></td><td>Router-on-a-stick, DHCP pools, L2 security (RPVST+, DAI, Snooping)</td></tr>
           <tr><td><strong>Area 8 (Branch NGFW)</strong></td><td><code>R8</code>, <code>PA-VM1</code>, <code>S8</code>, <code>PC5</code></td><td>IN <code>10.10.10.72/29</code> (<code>PC5</code> .74) · OUT <code>.120/31</code> · MGMT <code>192.168.122.103/24</code></td><td>Palo Alto PAN-OS 10.1.0, exact IPsec to FGT1, exact policies &amp; NAT</td></tr>
           <tr><td><strong>Area 9 (Campus)</strong></td><td><code>R7</code>, <code>S9</code>, <code>PC6</code>–<code>PC10</code></td><td>LAN <code>10.10.10.0/28</code> (.1–.6) · uplink <code>.122/31</code></td><td>Campus VLAN, SSHv2 VTY, login block &amp; quiet-mode ACL</td></tr>
@@ -244,7 +244,7 @@
       <h2>Firewall Policies, Objects, VPN, LDAP &amp; System Settings</h2>
       <table>
         <thead><tr><th>ID</th><th>Name</th><th>Zones / Interfaces</th><th>Source</th><th>Destination</th><th>Service</th><th>Action</th><th>NAT</th></tr></thead>
-        <tbody><tr><td>#9</td><td><strong>Block-ClearText-Branch-Out</strong></td><td><code>port2, port4</code> → <code>port3</code></td><td>HQ DMZ, HQ LAN</td><td>Branch LAN</td><td>ALL</td><td><span class='pill ok'>DENY</span></td><td>Disabled</td></tr><tr><td>#10</td><td><strong>Block-ClearText-Branch-In</strong></td><td><code>port3</code> → <code>port2, port4</code></td><td>Branch LAN</td><td>HQ DMZ, HQ LAN</td><td>ALL</td><td><span class='pill ok'>DENY</span></td><td>Disabled</td></tr><tr><td>#6</td><td><strong>Web Server VIP</strong></td><td><code>port3</code> → <code>port4</code></td><td>all</td><td>Web Server</td><td>HTTP, HTTPS, ALL_TCP</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#1</td><td><strong>Internal Access</strong></td><td><code>port2, port4, port3</code> → <code>port2, port4, port3</code></td><td>all</td><td>all</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#4</td><td><strong>HQ to Branch</strong></td><td><code>port4, port2</code> → <code>Branch-VPN</code></td><td>HQ DMZ, HQ LAN</td><td>Branch LAN</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#5</td><td><strong>Branch to HQ</strong></td><td><code>Branch-VPN</code> → <code>port4, port2</code></td><td>Branch LAN</td><td>HQ DMZ, HQ LAN</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#7</td><td><strong>SSL VPN to Lab</strong></td><td><code>ssl.root</code> → <code>port2, port4, port3</code></td><td>all</td><td>Lab Network</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Enabled</td></tr><tr><td>#8</td><td><strong>RA-IPsec-to-Lab</strong></td><td><code>RA-VPN-IPsec</code> → <code>port2, port4, port3</code></td><td>RA_IPSEC_POOL</td><td>HQ DMZ, HQ LAN, Branch LAN, Lab Network</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Enabled</td></tr></tbody>
+        <tbody><tr><td>#9</td><td><strong>Block-ClearText-Branch-Out</strong></td><td><code>port2, port4</code> → <code>port3</code></td><td>HQ DMZ, HQ LAN</td><td>Branch LAN</td><td>ALL</td><td><span class='pill ok'>DENY</span></td><td>Disabled</td></tr><tr><td>#10</td><td><strong>Block-ClearText-Branch-In</strong></td><td><code>port3</code> → <code>port2, port4</code></td><td>Branch LAN</td><td>HQ DMZ, HQ LAN</td><td>ALL</td><td><span class='pill ok'>DENY</span></td><td>Disabled</td></tr><tr><td>#6</td><td><strong>Web Server VIP</strong></td><td><code>port3</code> → <code>port4</code></td><td>all</td><td>Web Server</td><td>HTTP, HTTPS, ALL_TCP</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#1</td><td><strong>Internal Access</strong></td><td><code>port2, port4, port3</code> → <code>port2, port4, port3</code></td><td>all</td><td>all</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#4</td><td><strong>HQ to Branch</strong></td><td><code>port4, port2</code> → <code>Branch-VPN</code></td><td>HQ DMZ, HQ LAN</td><td>Branch LAN</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#5</td><td><strong>Branch to HQ</strong></td><td><code>Branch-VPN</code> → <code>port4, port2</code></td><td>Branch LAN</td><td>HQ DMZ, HQ LAN</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Disabled</td></tr><tr><td>#8</td><td><strong>RA-IPsec-to-Lab</strong></td><td><code>RA-VPN-IPsec</code> → <code>port2, port4, port3</code></td><td>RA_IPSEC_POOL</td><td>HQ DMZ, HQ LAN, Branch LAN, Lab Network</td><td>ALL</td><td><span class='pill ok'>ACCEPT</span></td><td>Enabled</td></tr></tbody>
       </table>
       <div class="shot-grid">
         <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_04_firewall_policies.png', "FGT-HQ-1 Firewall Policy Table \u2014 Exact zone policies & Implicit Deny")">
@@ -275,14 +275,13 @@
       </div>
       <figcaption><span class="fig-tag">RA IPSEC</span>FGT-HQ-1 RA-VPN-IPsec Configuration — IKEv1 Aggressive, XAuth RA-VPN-Users, Mode-Config Pool &amp; Split-Tunnel</figcaption>
     </figure>
-        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_07_ssl_vpn_settings.png', "FGT-HQ-1 Legacy SSL-VPN Settings \u2014 Disabled after migrating to IPsec Remote Access")">
+        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_07_ssl_vpn_settings.png', "FGT-HQ-1 Legacy SSL-VPN Removed \u2014 Disabled, interfaces & mappings cleared (RA-VPN-IPsec only)")">
       <div class="shot-img-wrap">
-        <img src="screenshots/fgt1_07_ssl_vpn_settings.png" alt="FGT-HQ-1 Legacy SSL-VPN Settings — Disabled after migrating to IPsec Remote Access" loading="lazy">
+        <img src="screenshots/fgt1_07_ssl_vpn_settings.png" alt="FGT-HQ-1 Legacy SSL-VPN Removed — Disabled, interfaces &amp; mappings cleared (RA-VPN-IPsec only)" loading="lazy">
         <div class="zoom-hint">Click to zoom</div>
       </div>
-      <figcaption><span class="fig-tag">SSL DISABLED</span>FGT-HQ-1 Legacy SSL-VPN Settings — Disabled after migrating to IPsec Remote Access</figcaption>
+      <figcaption><span class="fig-tag">SSL REMOVED</span>FGT-HQ-1 Legacy SSL-VPN Removed — Disabled, interfaces &amp; mappings cleared (RA-VPN-IPsec only)</figcaption>
     </figure>
-        
         <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_09_ldap_servers.png', "FGT-HQ-1 LDAP Integration \u2014 WinServer-LDAP (10.10.10.66:389, sAMAccountName, dc=sec,dc=lab)")">
       <div class="shot-img-wrap">
         <img src="screenshots/fgt1_09_ldap_servers.png" alt="FGT-HQ-1 LDAP Integration — WinServer-LDAP (10.10.10.66:389, sAMAccountName, dc=sec,dc=lab)" loading="lazy">
@@ -290,12 +289,12 @@
       </div>
       <figcaption><span class="fig-tag">LDAP</span>FGT-HQ-1 LDAP Integration — WinServer-LDAP (10.10.10.66:389, sAMAccountName, dc=sec,dc=lab)</figcaption>
     </figure>
-        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_11_user_groups.png', "FGT-HQ-1 User Groups \u2014 SSL-VPN-Users (WinServer-LDAP, vpnadmin, ahmed)")">
+        <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_11_user_groups.png', "FGT-HQ-1 User Groups \u2014 RA-VPN-Users (WinServer-LDAP, ahmed, vpnadmin; SSL-VPN-Users deleted)")">
       <div class="shot-img-wrap">
-        <img src="screenshots/fgt1_11_user_groups.png" alt="FGT-HQ-1 User Groups — SSL-VPN-Users (WinServer-LDAP, vpnadmin, ahmed)" loading="lazy">
+        <img src="screenshots/fgt1_11_user_groups.png" alt="FGT-HQ-1 User Groups — RA-VPN-Users (WinServer-LDAP, ahmed, vpnadmin; SSL-VPN-Users deleted)" loading="lazy">
         <div class="zoom-hint">Click to zoom</div>
       </div>
-      <figcaption><span class="fig-tag">GROUPS</span>FGT-HQ-1 User Groups — SSL-VPN-Users (WinServer-LDAP, vpnadmin, ahmed)</figcaption>
+      <figcaption><span class="fig-tag">GROUPS</span>FGT-HQ-1 User Groups — RA-VPN-Users (WinServer-LDAP, ahmed, vpnadmin; SSL-VPN-Users deleted)</figcaption>
     </figure>
         <figure class="shot-card" onclick="openLightbox('screenshots/fgt1_13_settings_ntp.png', "FGT-HQ-1 System Settings & NTP Sync (WinServer 10.10.10.66)")">
       <div class="shot-img-wrap">
@@ -344,12 +343,12 @@
       </div>
       <figcaption><span class="fig-tag">ZONES</span>PA-VM1 Security Zones — OUT, IN, and VPN</figcaption>
     </figure>
-        <figure class="shot-card" onclick="openLightbox('screenshots/pa_06_virtual_routers.png', "PA-VM1 Virtual Router (default) \u2014 OSPF Area 8 + exact IPsec static routes")">
+        <figure class="shot-card" onclick="openLightbox('screenshots/pa_06_virtual_routers.png', "PA-VM1 Virtual Router (default) \u2014 OSPF Area 8 FULL (Neighbor Count: 1 w/ R8 8.8.8.8) + 5 static routes (Default, IPsec, Blackhole)")">
       <div class="shot-img-wrap">
-        <img src="screenshots/pa_06_virtual_routers.png" alt="PA-VM1 Virtual Router (default) — OSPF Area 8 + exact IPsec static routes" loading="lazy">
+        <img src="screenshots/pa_06_virtual_routers.png" alt="PA-VM1 Virtual Router (default) — OSPF Area 8 FULL (Neighbor Count: 1 w/ R8 8.8.8.8) + 5 static routes (Default, IPsec, Blackhole)" loading="lazy">
         <div class="zoom-hint">Click to zoom</div>
       </div>
-      <figcaption><span class="fig-tag">ROUTING</span>PA-VM1 Virtual Router (default) — OSPF Area 8 + exact IPsec static routes</figcaption>
+      <figcaption><span class="fig-tag">OSPF FULL</span>PA-VM1 Virtual Router (default) — OSPF Area 8 FULL (Neighbor Count: 1 w/ R8 8.8.8.8) + 5 static routes (Default, IPsec, Blackhole)</figcaption>
     </figure>
         <figure class="shot-card" onclick="openLightbox('screenshots/pa_02_security_policies.png', "PA-VM1 Security Policies \u2014 Explicit zones, exact subnets, App-ID, log-end enabled")">
       <div class="shot-img-wrap">
@@ -416,7 +415,7 @@
       <table>
         <thead><tr><th>FortiClient Field</th><th>Value</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>VPN Type</strong></td><td><code>IPsec VPN</code></td><td>Replaces legacy SSL-VPN (<code>port3:10443</code> now disabled)</td></tr>
+          <tr><td><strong>VPN Type</strong></td><td><code>IPsec VPN</code></td><td>Replaces legacy SSL-VPN (policy #7 &amp; <code>SSL-VPN-Users</code> deleted, settings cleared)</td></tr>
           <tr><td><strong>Remote Gateway</strong></td><td><code>10.10.10.117</code></td><td><code>FGT-HQ-1</code> <code>OUTSIDE (port3)</code></td></tr>
           <tr><td><strong>Authentication Method</strong></td><td><code>Pre-Shared Key</code> + <code>XAuth</code></td><td>PSK configured on <code>RA-VPN-IPsec</code>; User: <code>ahmed</code> (or AD <code>sec.lab</code> user via LDAP)</td></tr>
           <tr><td><strong>IKE Version / Mode</strong></td><td><code>IKEv1</code> · <code>Aggressive Mode</code></td><td>NAT-Traversal &amp; DPD enabled</td></tr>
