@@ -121,12 +121,15 @@ Migrated remote access from **SSL-VPN** (`port3:10443`, now **disabled**) to **I
 Central identity and logging hub (`10.10.10.66`) running **AD DS (`NTDS`/`ADWS`)**, **DNS**, **Fortinet FSSO (`Fortinet_FSAE`)**, **IIS (`W3SVC`)**, **NTP (`W32Time`)**, **Visual Syslog Server 1.6.4**, and **NPS (RADIUS)**.
 
 <table>
-<tr><td><img src='screenshots/winserver_syslog_gui.png' width='100%' alt='Visual Syslog Server GUI'><br><sub><b>Visual Syslog Server 1.6.4</b> — 463 live syslog messages from FGT1 (10.10.10.65)</sub></td><td><img src='screenshots/winserver_nps_gui.png' width='100%' alt='NPS RADIUS GUI'><br><sub><b>Network Policy Server (NPS)</b> — RADIUS MMC Console</sub></td></tr>
+<tr><td><img src='screenshots/winserver_aduc_gui.png' width='100%' alt='ADUC sec.lab'><br><sub><b>Active Directory (ADUC)</b> — sec.lab / Users (admin, Administrator, Ahmed)</sub></td><td><img src='screenshots/winserver_iis_manager.png' width='100%' alt='IIS Manager'><br><sub><b>IIS 10 Manager</b> — WIN2022-DC (Default Web Site & SecLab-Website)</sub></td></tr>
+<tr><td><img src='screenshots/winserver_dns_gui.png' width='100%' alt='DNS Manager'><br><sub><b>DNS Manager</b> — WIN2022-DC / sec.lab zones</sub></td><td><img src='screenshots/winserver_nps_gui.png' width='100%' alt='NPS RADIUS'><br><sub><b>Network Policy Server (NPS)</b> — Active policies (R3 .113 & ISRv1 .97)</sub></td></tr>
+<tr><td colspan='2'><img src='screenshots/winserver_syslog_gui.png' width='65%' alt='Visual Syslog'><br><sub><b>Visual Syslog Server 1.6.4</b> — 463 live syslog messages from FGT1 (10.10.10.65)</sub></td></tr>
 </table>
 
-> **Live Audit Findings ([`configs/WinServer_live_audit.txt`](configs/WinServer_live_audit.txt)):**
-> - `ADWS`, `DNS`, `Fortinet_FSAE`, `Netlogon`, `NTDS`, `W32Time`, `W3SVC` are all `Running`; `NetAdmins` contains `Administrator`, `admin`, `Ahmed`.
-> - **Action items:** `IAS` (NPS/RADIUS) service is currently `Stopped`, and legacy NPS clients still list `R3 = 10.10.10.114` (update to `10.10.10.113`) and `C8K1 = 10.10.10.158` (replace with `ISRv1 = 10.10.10.97`).
+> **Live Audit Verified ([`configs/WinServer_live_audit.txt`](configs/WinServer_live_audit.txt)):**
+> - **All 8 services `Running / Automatic`:** `ADWS`, `DNS`, `Fortinet_FSAE`, **`IAS` (NPS/RADIUS)**, `Netlogon`, `NTDS`, `W32Time`, `W3SVC`.
+> - **NPS RADIUS clients updated:** Removed stale `C8K1` (`.158`) and old `R3` (`.114`); added **`R3 = 10.10.10.113`** and **`ISRv1 = 10.10.10.97`** (`Enabled: True`).
+> - **AD & IIS:** `NetAdmins` = `Administrator`, `admin`, `Ahmed`; IIS `Default Web Site` & `SecLab-Website` both `Started`.
 
 ---
 
