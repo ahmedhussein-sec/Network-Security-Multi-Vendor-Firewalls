@@ -1,0 +1,1048 @@
+=== system info ===
+<response status="success"><result><system><hostname>PA-VM1</hostname><ip-address>192.168.122.103</ip-address><public-ip-address>unknown</public-ip-address><netmask>255.255.255.0</netmask><default-gateway>192.168.122.1</default-gateway><is-dhcp>no</is-dhcp><ipv6-address>unknown</ipv6-address><ipv6-link-local-address>fe80::e63:66ff:fe40:0/64</ipv6-link-local-address><mac-address>0c:63:66:40:00:00</mac-address><time>Thu Dec 31 01:53:04 2026
+</time>
+<uptime>0 days, 0:05:39</uptime>
+<devicename>PA-VM1</devicename>
+<family>vm</family><model>PA-VM</model><serial>unknown</serial><vm-mac-base>BA:DB:EE:FB:AD:00</vm-mac-base><vm-mac-count>255</vm-mac-count><vm-uuid>F5636640-D455-48FD-8D24-87869D6E8855</vm-uuid><vm-cpuid>KVM:B10F0600FDFB8B17</vm-cpuid><vm-license>none</vm-license><vm-cap-tier>unknown</vm-cap-tier><vm-cores>2</vm-cores><vm-mem>4031304</vm-mem><relicense>0</relicense><vm-mode>KVM</vm-mode>
+<cloud-mode>non-cloud</cloud-mode>
+<sw-version>10.1.0</sw-version>
+<global-protect-client-package-version>0.0.0</global-protect-client-package-version>
+<device-dictionary-version>1-211</device-dictionary-version>
+<app-version>8402-6681</app-version>
+<av-version>0</av-version>
+<threat-version>8402-6681</threat-version>
+<wf-private-version>0</wf-private-version>
+<wf-private-release-date>unknown</wf-private-release-date>
+<url-db>paloaltonetworks</url-db>
+<wildfire-version>0</wildfire-version>
+<wildfire-rt>Disabled</wildfire-rt>
+<url-filtering-version>0000.00.00.000</url-filtering-version>
+<global-protect-datafile-version>unknown</global-protect-datafile-version>
+<global-protect-datafile-release-date>unknown</global-protect-datafile-release-date><global-protect-clientless-vpn-version>0</global-protect-clientless-vpn-version>
+<logdb-version>10.1.2</logdb-version>
+<plugin_versions><entry name='vm_series' version='2.1.0'><pkginfo>vm_series-2.1.0</pkginfo></entry><entry name='dlp' version='1.0.3'><pkginfo>dlp-1.0.3</pkginfo></entry></plugin_versions><platform-family>vm</platform-family>
+<vpn-disable-mode>off</vpn-disable-mode>
+<multi-vsys>off</multi-vsys>
+<operational-mode>normal</operational-mode>
+<device-certificate-status>None</device-certificate-status></system></result></response>
+
+=== routing route ===
+<response status="success"><result>
+	<flags>flags: A:active, ?:loose, C:connect, H:host, S:static, ~:internal, R:rip, O:ospf, B:bgp, Oi:ospf intra-area, Oo:ospf inter-area, O1:ospf ext-type-1, O2:ospf ext-type-2, E:ecmp, M:multicast</flags>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>0.0.0.0/0</destination>
+		<nexthop>10.10.10.120</nexthop>
+		<metric>10</metric>
+		<flags>A S   </flags>
+		<age></age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.64/29</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>10</metric>
+		<flags>A S   </flags>
+		<age></age>
+		<interface>tunnel.1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.64/29</destination>
+		<nexthop>10.10.10.120</nexthop>
+		<metric>85</metric>
+		<flags>  Oo  </flags>
+		<age>68</age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.72/29</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>10</metric>
+		<flags>  Oi  </flags>
+		<age>88</age>
+		<interface>ethernet1/2</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.72/29</destination>
+		<nexthop>10.10.10.73</nexthop>
+		<metric>0</metric>
+		<flags>A C   </flags>
+		<age></age>
+		<interface>ethernet1/2</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.73/32</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>0</metric>
+		<flags>A H   </flags>
+		<age></age>
+		<interface></interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.88/29</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>10</metric>
+		<flags>A S   </flags>
+		<age></age>
+		<interface>tunnel.1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.88/29</destination>
+		<nexthop>10.10.10.120</nexthop>
+		<metric>85</metric>
+		<flags>  Oo  </flags>
+		<age>68</age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.104/31</destination>
+		<nexthop>10.10.10.120</nexthop>
+		<metric>74</metric>
+		<flags>A Oo  </flags>
+		<age>68</age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.116/31</destination>
+		<nexthop>10.10.10.120</nexthop>
+		<metric>84</metric>
+		<flags>A Oo  </flags>
+		<age>68</age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.120/31</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>10</metric>
+		<flags>  Oi  </flags>
+		<age>88</age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.120/31</destination>
+		<nexthop>10.10.10.121</nexthop>
+		<metric>0</metric>
+		<flags>A C   </flags>
+		<age></age>
+		<interface>ethernet1/1</interface>
+		<route-table>unicast</route-table></entry>
+	<entry>
+		<virtual-router>default</virtual-router>
+		<destination>10.10.10.121/32</destination>
+		<nexthop>0.0.0.0</nexthop>
+		<metric>0</metric>
+		<flags>A H   </flags>
+		<age></age>
+		<interface></interface>
+		<route-table>unicast</route-table></entry></result></response>
+
+=== vpn ike-sa ===
+<response status="success"><result>
+  <entry>
+    <name>GW-FGT1-HQ</name>
+    <created>Dec.31 01:52:57</created>
+    <expires>Jan.01 01:52:57</expires>
+    <gwid>1</gwid>
+    <role>Init</role>
+    <mode>IKEv2</mode>
+    <algo>PSK/DH14/ DES/SHA1</algo>
+  </entry>
+</result></response>
+
+=== vpn ipsec-sa ===
+<response status="success"><result>
+  <ntun>2</ntun>
+  <entries>
+    <entry>
+      <kb>Unlimited</kb>
+      <life>43200</life>
+      <enc>DES</enc>
+      <remote>10.10.10.117          </remote>
+      <name>HQ-VPN:Branch-to-HQ-LAN</name>
+      <proto>ESP</proto>
+      <i_spi>3378304283</i_spi>
+      <gwid>1</gwid>
+      <o_spi>1564531908</o_spi>
+      <remain>43192</remain>
+      <tid>2</tid>
+      <hash>SHA1</hash>
+      <gateway>GW-FGT1-HQ</gateway>
+    </entry>
+    <entry>
+      <kb>Unlimited</kb>
+      <life>43200</life>
+      <enc>DES</enc>
+      <remote>10.10.10.117          </remote>
+      <name>HQ-VPN:Branch-to-HQ-DMZ</name>
+      <proto>ESP</proto>
+      <i_spi>4032986042</i_spi>
+      <gwid>1</gwid>
+      <o_spi>1564531907</o_spi>
+      <remain>43192</remain>
+      <tid>1</tid>
+      <hash>SHA1</hash>
+      <gateway>GW-FGT1-HQ</gateway>
+    </entry>
+  </entries>
+</result></response>
+
+=== vpn flow ===
+<response status="success"><result>
+  <total>2</total>
+  <num_ipsec>2</num_ipsec>
+  <IPSec>
+    <entry>
+      <peerip>10.10.10.117</peerip>
+      <name>HQ-VPN:Branch-to-HQ-DMZ</name>
+      <outer-if>ethernet1/1</outer-if>
+      <gwid>1</gwid>
+      <localip>10.10.10.121</localip>
+      <state>active</state>
+      <inner-if>tunnel.1</inner-if>
+      <mon>off</mon>
+      <owner>1</owner>
+      <id>1</id>
+    </entry>
+    <entry>
+      <peerip>10.10.10.117</peerip>
+      <name>HQ-VPN:Branch-to-HQ-LAN</name>
+      <outer-if>ethernet1/1</outer-if>
+      <gwid>1</gwid>
+      <localip>10.10.10.121</localip>
+      <state>active</state>
+      <inner-if>tunnel.1</inner-if>
+      <mon>off</mon>
+      <owner>1</owner>
+      <id>2</id>
+    </entry>
+  </IPSec>
+  <dp>dp0</dp>
+  <num_sslvpn>0</num_sslvpn>
+</result></response>
+
+=== config running ===
+<response status="success"><result><config version="10.1.0" urldb="paloaltonetworks" detail-version="10.1.0">
+  <mgt-config>
+    <users>
+      <entry name="admin">
+        <phash><REDACTED></phash>
+        <permissions>
+          <role-based>
+            <superuser>yes</superuser>
+          </role-based>
+        </permissions>
+      </entry>
+    </users>
+    <password-complexity>
+      <enabled>yes</enabled>
+      <minimum-length>8</minimum-length>
+    </password-complexity>
+  </mgt-config>
+  <shared>
+    <application/>
+    <application-group/>
+    <service/>
+    <service-group/>
+    <botnet>
+      <configuration>
+        <http>
+          <dynamic-dns>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </dynamic-dns>
+          <malware-sites>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </malware-sites>
+          <recent-domains>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </recent-domains>
+          <ip-domains>
+            <enabled>yes</enabled>
+            <threshold>10</threshold>
+          </ip-domains>
+          <executables-from-unknown-sites>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </executables-from-unknown-sites>
+        </http>
+        <other-applications>
+          <irc>yes</irc>
+        </other-applications>
+        <unknown-applications>
+          <unknown-tcp>
+            <destinations-per-hour>10</destinations-per-hour>
+            <sessions-per-hour>10</sessions-per-hour>
+            <session-length>
+              <maximum-bytes>100</maximum-bytes>
+              <minimum-bytes>50</minimum-bytes>
+            </session-length>
+          </unknown-tcp>
+          <unknown-udp>
+            <destinations-per-hour>10</destinations-per-hour>
+            <sessions-per-hour>10</sessions-per-hour>
+            <session-length>
+              <maximum-bytes>100</maximum-bytes>
+              <minimum-bytes>50</minimum-bytes>
+            </session-length>
+          </unknown-udp>
+        </unknown-applications>
+      </configuration>
+      <report>
+        <topn>100</topn>
+        <scheduled>yes</scheduled>
+      </report>
+    </botnet>
+  </shared>
+  <devices>
+    <entry name="localhost.localdomain">
+      <network>
+        <interface>
+          <ethernet>
+            <entry name="ethernet1/1">
+              <layer3>
+                <ip>
+                  <entry name="10.10.10.121/31"/>
+                </ip>
+                <interface-management-profile>allow-ping</interface-management-profile>
+              </layer3>
+            </entry>
+            <entry name="ethernet1/2">
+              <layer3>
+                <ip>
+                  <entry name="10.10.10.73/29"/>
+                </ip>
+                <interface-management-profile>allow-ping</interface-management-profile>
+              </layer3>
+            </entry>
+          </ethernet>
+          <tunnel>
+            <units>
+              <entry name="tunnel.1">
+                <comment>IPsec Site-to-Site Tunnel to FGT1-HQ</comment>
+                <interface-management-profile>allow-ping</interface-management-profile>
+              </entry>
+            </units>
+          </tunnel>
+        </interface>
+        <profiles>
+          <monitor-profile>
+            <entry name="default">
+              <interval>3</interval>
+              <threshold>5</threshold>
+              <action>wait-recover</action>
+            </entry>
+          </monitor-profile>
+          <interface-management-profile>
+            <entry name="allow-ping">
+              <ping>yes</ping>
+            </entry>
+          </interface-management-profile>
+        </profiles>
+        <ike>
+          <crypto-profiles>
+            <ike-crypto-profiles>
+              <entry name="default">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                  <member>3des</member>
+                </encryption>
+                <hash>
+                  <member>sha1</member>
+                </hash>
+                <dh-group>
+                  <member>group2</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-128">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                </encryption>
+                <hash>
+                  <member>sha256</member>
+                </hash>
+                <dh-group>
+                  <member>group19</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-256">
+                <encryption>
+                  <member>aes-256-cbc</member>
+                </encryption>
+                <hash>
+                  <member>sha384</member>
+                </hash>
+                <dh-group>
+                  <member>group20</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="FGT1-IKE-Crypto">
+                <encryption>
+                  <member>des</member>
+                  <member>aes-128-cbc</member>
+                </encryption>
+                <hash>
+                  <member>sha1</member>
+                </hash>
+                <dh-group>
+                  <member>group14</member>
+                </dh-group>
+                <lifetime>
+                  <hours>24</hours>
+                </lifetime>
+              </entry>
+            </ike-crypto-profiles>
+            <ipsec-crypto-profiles>
+              <entry name="default">
+                <esp>
+                  <encryption>
+                    <member>aes-128-cbc</member>
+                    <member>3des</member>
+                  </encryption>
+                  <authentication>
+                    <member>sha1</member>
+                  </authentication>
+                </esp>
+                <dh-group>group2</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-128">
+                <esp>
+                  <encryption>
+                    <member>aes-128-gcm</member>
+                  </encryption>
+                  <authentication>
+                    <member>none</member>
+                  </authentication>
+                </esp>
+                <dh-group>group19</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-256">
+                <esp>
+                  <encryption>
+                    <member>aes-256-gcm</member>
+                  </encryption>
+                  <authentication>
+                    <member>none</member>
+                  </authentication>
+                </esp>
+                <dh-group>group20</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="FGT1-IPsec-Crypto">
+                <esp>
+                  <encryption>
+                    <member>des</member>
+                    <member>aes-128-cbc</member>
+                  </encryption>
+                  <authentication>
+                    <member>sha1</member>
+                  </authentication>
+                </esp>
+                <dh-group>group14</dh-group>
+                <lifetime>
+                  <hours>12</hours>
+                </lifetime>
+              </entry>
+            </ipsec-crypto-profiles>
+            <global-protect-app-crypto-profiles>
+              <entry name="default">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                </encryption>
+                <authentication>
+                  <member>sha1</member>
+                </authentication>
+              </entry>
+            </global-protect-app-crypto-profiles>
+          </crypto-profiles>
+          <gateway>
+            <entry name="GW-FGT1-HQ">
+              <authentication>
+                <pre-shared-key>
+                  <key><REDACTED></key>
+                </pre-shared-key>
+              </authentication>
+              <protocol>
+                <ikev2>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                  <ike-crypto-profile>FGT1-IKE-Crypto</ike-crypto-profile>
+                </ikev2>
+                <version>ikev2</version>
+              </protocol>
+              <local-address>
+                <ip>10.10.10.121/31</ip>
+                <interface>ethernet1/1</interface>
+              </local-address>
+              <peer-address>
+                <ip>10.10.10.117</ip>
+              </peer-address>
+              <comment>IKEv2 Site-to-Site Peer FGT-HQ-1 (Area 6)</comment>
+            </entry>
+          </gateway>
+        </ike>
+        <qos>
+          <profile>
+            <entry name="default">
+              <class-bandwidth-type>
+                <mbps>
+                  <class>
+                    <entry name="class1">
+                      <priority>real-time</priority>
+                    </entry>
+                    <entry name="class2">
+                      <priority>high</priority>
+                    </entry>
+                    <entry name="class3">
+                      <priority>high</priority>
+                    </entry>
+                    <entry name="class4">
+                      <priority>medium</priority>
+                    </entry>
+                    <entry name="class5">
+                      <priority>medium</priority>
+                    </entry>
+                    <entry name="class6">
+                      <priority>low</priority>
+                    </entry>
+                    <entry name="class7">
+                      <priority>low</priority>
+                    </entry>
+                    <entry name="class8">
+                      <priority>low</priority>
+                    </entry>
+                  </class>
+                </mbps>
+              </class-bandwidth-type>
+            </entry>
+          </profile>
+        </qos>
+        <virtual-router>
+          <entry name="default">
+            <protocol>
+              <bgp>
+                <enable>no</enable>
+                <dampening-profile>
+                  <entry name="default">
+                    <cutoff>1.25</cutoff>
+                    <reuse>0.5</reuse>
+                    <max-hold-time>900</max-hold-time>
+                    <decay-half-life-reachable>300</decay-half-life-reachable>
+                    <decay-half-life-unreachable>900</decay-half-life-unreachable>
+                    <enable>yes</enable>
+                  </entry>
+                </dampening-profile>
+              </bgp>
+              <ospf>
+                <router-id>10.10.10.121</router-id>
+                <auth-profile>
+                  <entry name="OSPF-MD5">
+                    <md5>
+                      <entry name="1">
+                        <key><REDACTED></key>
+                      </entry>
+                    </md5>
+                  </entry>
+                </auth-profile>
+                <area>
+                  <entry name="0.0.0.8">
+                    <type>
+                      <normal/>
+                    </type>
+                    <interface>
+                      <entry name="ethernet1/2">
+                        <enable>yes</enable>
+                        <passive>yes</passive>
+                      </entry>
+                      <entry name="ethernet1/1">
+                        <enable>yes</enable>
+                        <authentication>OSPF-MD5</authentication>
+                        <link-type>
+                          <p2p/>
+                        </link-type>
+                      </entry>
+                    </interface>
+                  </entry>
+                </area>
+                <enable>yes</enable>
+              </ospf>
+            </protocol>
+            <interface>
+              <member>ethernet1/1</member>
+              <member>ethernet1/2</member>
+              <member>tunnel.1</member>
+            </interface>
+            <routing-table>
+              <ip>
+                <static-route>
+                  <entry name="Default-via-R8">
+                    <destination>0.0.0.0/0</destination>
+                    <interface>ethernet1/1</interface>
+                    <nexthop>
+                      <ip-address>10.10.10.120</ip-address>
+                    </nexthop>
+                    <metric>10</metric>
+                  </entry>
+                  <entry name="HQ-DMZ-via-IPsec">
+                    <destination>10.10.10.64/29</destination>
+                    <interface>tunnel.1</interface>
+                    <metric>10</metric>
+                  </entry>
+                  <entry name="HQ-LAN-via-IPsec">
+                    <destination>10.10.10.88/29</destination>
+                    <interface>tunnel.1</interface>
+                    <metric>10</metric>
+                  </entry>
+                </static-route>
+              </ip>
+            </routing-table>
+          </entry>
+        </virtual-router>
+        <tunnel>
+          <ipsec>
+            <entry name="HQ-VPN">
+              <auto-key>
+                <ike-gateway>
+                  <entry name="GW-FGT1-HQ"/>
+                </ike-gateway>
+                <ipsec-crypto-profile>FGT1-IPsec-Crypto</ipsec-crypto-profile>
+                <proxy-id>
+                  <entry name="Branch-to-HQ-DMZ">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>10.10.10.72/29</local>
+                    <remote>10.10.10.64/29</remote>
+                  </entry>
+                  <entry name="Branch-to-HQ-LAN">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>10.10.10.72/29</local>
+                    <remote>10.10.10.88/29</remote>
+                  </entry>
+                </proxy-id>
+              </auto-key>
+              <tunnel-interface>tunnel.1</tunnel-interface>
+              <comment>Exact Phase 2 selectors to FGT1 (no 0.0.0.0/0)</comment>
+            </entry>
+          </ipsec>
+        </tunnel>
+      </network>
+      <deviceconfig>
+        <system>
+          <type>
+            <static/>
+          </type>
+          <update-server>updates.paloaltonetworks.com</update-server>
+          <update-schedule>
+            <threats>
+              <recurring>
+                <weekly>
+                  <day-of-week>wednesday</day-of-week>
+                  <at>01:02</at>
+                  <action>download-only</action>
+                </weekly>
+              </recurring>
+            </threats>
+          </update-schedule>
+          <timezone>US/Pacific</timezone>
+          <service>
+            <disable-telnet>yes</disable-telnet>
+            <disable-http>yes</disable-http>
+            <disable-https>no</disable-https>
+          </service>
+          <hostname>PA-VM1</hostname>
+          <ip-address>192.168.122.103</ip-address>
+          <netmask>255.255.255.0</netmask>
+          <default-gateway>192.168.122.1</default-gateway>
+          <dns-setting>
+            <servers>
+              <primary>192.168.122.1</primary>
+            </servers>
+          </dns-setting>
+          <permitted-ip>
+            <entry name="192.168.122.0/24"/>
+          </permitted-ip>
+          <ntp-servers>
+            <primary-ntp-server>
+              <ntp-server-address>10.10.10.66</ntp-server-address>
+            </primary-ntp-server>
+            <secondary-ntp-server>
+              <ntp-server-address>time.google.com</ntp-server-address>
+            </secondary-ntp-server>
+          </ntp-servers>
+          <route>
+            <service>
+              <entry name="ntp">
+                <source>
+                  <address>10.10.10.121/31</address>
+                  <interface>ethernet1/1</interface>
+                </source>
+              </entry>
+            </service>
+          </route>
+        </system>
+        <setting>
+          <config>
+            <rematch>yes</rematch>
+          </config>
+          <management>
+            <hostname-type-in-syslog>FQDN</hostname-type-in-syslog>
+          </management>
+          <auto-mac-detect>yes</auto-mac-detect>
+        </setting>
+      </deviceconfig>
+      <vsys>
+        <entry name="vsys1">
+          <application/>
+          <application-group/>
+          <zone>
+            <entry name="OUT">
+              <network>
+                <layer3>
+                  <member>ethernet1/1</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="IN">
+              <network>
+                <layer3>
+                  <member>ethernet1/2</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="VPN">
+              <network>
+                <layer3>
+                  <member>tunnel.1</member>
+                </layer3>
+              </network>
+            </entry>
+          </zone>
+          <service/>
+          <service-group/>
+          <schedule/>
+          <rulebase>
+            <security>
+              <rules>
+                <entry name="Allow-IKE-IPsec-FGT1" uuid="34a69932-85e3-4be7-ae26-66cce0eac206">
+                  <from>
+                    <member>OUT</member>
+                  </from>
+                  <to>
+                    <member>OUT</member>
+                  </to>
+                  <source>
+                    <member>FGT1-OUT</member>
+                  </source>
+                  <destination>
+                    <member>PA-VM1-OUT</member>
+                  </destination>
+                  <application>
+                    <member>ike</member>
+                    <member>ipsec-esp</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Permit IKEv2 and ESP between PA-VM1 and FGT1 peers</description>
+                </entry>
+                <entry name="Branch-to-HQ-DMZ" uuid="5e5a0f61-84ff-4908-9e77-d159b9407ebe">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>VPN</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>HQ-DMZ</member>
+                  </destination>
+                  <application>
+                    <member>dns</member>
+                    <member>ldap</member>
+                    <member>ssl</member>
+                    <member>web-browsing</member>
+                    <member>ping</member>
+                    <member>ntp</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Branch LAN (10.10.10.72/29) to HQ DMZ WinServer (10.10.10.64/29) over IPsec</description>
+                </entry>
+                <entry name="Branch-to-HQ-LAN" uuid="2b73e3c4-0d20-4f29-a081-cf3ac8a78c3e">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>VPN</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>HQ-LAN</member>
+                  </destination>
+                  <application>
+                    <member>ping</member>
+                    <member>ssh</member>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Branch LAN (10.10.10.72/29) to HQ LAN (10.10.10.88/29) over IPsec</description>
+                </entry>
+                <entry name="HQ-to-Branch-LAN" uuid="a5a488e8-5275-4e74-adcf-b99830e67c54">
+                  <from>
+                    <member>VPN</member>
+                  </from>
+                  <to>
+                    <member>IN</member>
+                  </to>
+                  <source>
+                    <member>HQ-DMZ</member>
+                    <member>HQ-LAN</member>
+                  </source>
+                  <destination>
+                    <member>Branch-LAN</member>
+                  </destination>
+                  <application>
+                    <member>ping</member>
+                    <member>ssh</member>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                    <member>ms-rdp</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>HQ DMZ/LAN exact subnets to Branch LAN over IPsec</description>
+                </entry>
+                <entry name="Admin-A4-to-Branch" uuid="dd804936-1842-43c3-8e9e-edfe20bf3ab1">
+                  <from>
+                    <member>OUT</member>
+                  </from>
+                  <to>
+                    <member>IN</member>
+                  </to>
+                  <source>
+                    <member>Admin-LAN-A4</member>
+                  </source>
+                  <destination>
+                    <member>Branch-LAN</member>
+                  </destination>
+                  <application>
+                    <member>ping</member>
+                    <member>ssh</member>
+                    <member>ms-rdp</member>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Admin workstation Win10 Area 4 (10.10.10.32/29) to Branch LAN</description>
+                </entry>
+                <entry name="Branch-to-Lab-Services" uuid="c6712fd1-14af-4770-94ec-ba7868095f38">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>OUT</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>Lab-Supernet</member>
+                  </destination>
+                  <application>
+                    <member>ping</member>
+                    <member>dns</member>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                    <member>ssh</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Branch LAN to internal lab supernet (10.10.10.0/24) restricted apps</description>
+                </entry>
+                <entry name="Branch-to-Internet" uuid="0a03f3b2-7824-404c-8989-8b87682a0c30">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>OUT</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <application>
+                    <member>dns</member>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                    <member>ntp</member>
+                    <member>ping</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <description>Branch LAN outbound internet via ISRv1 edge</description>
+                </entry>
+              </rules>
+            </security>
+            <nat>
+              <rules>
+                <entry name="No-NAT-Branch-to-HQ-VPN" uuid="c035fd95-424a-4879-b96b-143fdb186cf9">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>VPN</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>HQ-DMZ</member>
+                    <member>HQ-LAN</member>
+                  </destination>
+                  <service>any</service>
+                  <description>Exempt Branch-to-HQ IPsec traffic from NAT</description>
+                </entry>
+                <entry name="No-NAT-Branch-to-Lab" uuid="506593d0-e1fa-4cb6-b63a-85ae69daca7e">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>OUT</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>Lab-Supernet</member>
+                  </destination>
+                  <service>any</service>
+                  <description>Preserve Branch-LAN source IPs for internal 10.10.10.0/24 routing</description>
+                </entry>
+                <entry name="NAT-Branch-Outbound-DIPP" uuid="e099fe7a-415e-469e-b8db-d7729bf4aa2e">
+                  <from>
+                    <member>IN</member>
+                  </from>
+                  <to>
+                    <member>OUT</member>
+                  </to>
+                  <source>
+                    <member>Branch-LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>any</service>
+                  <source-translation>
+                    <dynamic-ip-and-port>
+                      <interface-address>
+                        <interface>ethernet1/1</interface>
+                        <ip>10.10.10.121/31</ip>
+                      </interface-address>
+                    </dynamic-ip-and-port>
+                  </source-translation>
+                  <description>Dynamic IP and Port PAT for Branch-LAN (10.10.10.72/29) outbound via ethernet1/1</description>
+                </entry>
+              </rules>
+            </nat>
+          </rulebase>
+          <address>
+            <entry name="HQ-DMZ">
+              <ip-netmask>10.10.10.64/29</ip-netmask>
+              <description>FGT1 DMZ (WinServer AD/DNS/NPS/FSSO/IIS/Syslog)</description>
+            </entry>
+            <entry name="HQ-LAN">
+              <ip-netmask>10.10.10.88/29</ip-netmask>
+              <description>FGT1 HQ LAN (PC12)</description>
+            </entry>
+            <entry name="Branch-LAN">
+              <ip-netmask>10.10.10.72/29</ip-netmask>
+              <description>PA-VM1 Area 8 Branch LAN (PC5)</description>
+            </entry>
+            <entry name="Admin-LAN-A4">
+              <ip-netmask>10.10.10.32/29</ip-netmask>
+              <description>Area 4 Admin Workstation (Win10 .35)</description>
+            </entry>
+            <entry name="Lab-Supernet">
+              <ip-netmask>10.10.10.0/24</ip-netmask>
+              <description>Internal GNS3 Lab VLSM Supernet</description>
+            </entry>
+            <entry name="FGT1-OUT">
+              <ip-netmask>10.10.10.117/32</ip-netmask>
+              <description>FortiGate FGT1 Outside IPsec Peer</description>
+            </entry>
+            <entry name="PA-VM1-OUT">
+              <ip-netmask>10.10.10.121/32</ip-netmask>
+              <description>Palo Alto PA-VM1 Outside IPsec Peer</description>
+            </entry>
+            <entry name="WinServer">
+              <ip-netmask>10.10.10.66/32</ip-netmask>
+              <description>Windows Server 2022 DC / NPS / FSSO / IIS</description>
+            </entry>
+          </address>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config></result></response>

@@ -1,0 +1,76 @@
+=== show ip interface brief ===
+show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                10.10.10.116    YES NVRAM  up                    up      
+Ethernet0/1                unassigned      YES NVRAM  administratively down down    
+Ethernet0/2                unassigned      YES NVRAM  administratively down down    
+Ethernet0/3                unassigned      YES NVRAM  administratively down down    
+Ethernet1/0                unassigned      YES NVRAM  administratively down down    
+Ethernet1/1                unassigned      YES NVRAM  administratively down down    
+Ethernet1/2                unassigned      YES NVRAM  administratively down down    
+Ethernet1/3                unassigned      YES NVRAM  administratively down down    
+Serial2/0                  10.10.10.101    YES NVRAM  up                    down    
+Serial2/1                  10.10.10.104    YES NVRAM  up                    up      
+Serial2/2                  10.10.10.112    YES NVRAM  up                    down    
+Serial2/3                  10.10.10.114    YES NVRAM  up                    down    
+Serial3/0                  10.10.10.118    YES NVRAM  up                    down    
+Serial3/1                  unassigned      YES NVRAM  administratively down down    
+Serial3/2                  unassigned      YES NVRAM  administratively down down    
+Serial3/3                  unassigned      YES NVRAM  administratively down down    
+R9#
+R9#
+
+=== show ip ospf neighbor ===
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+8.8.8.8           1   FULL/BDR        00:00:33    10.10.10.105    Serial2/1
+10.10.10.117      0   FULL/  -        00:00:39    10.10.10.117    Ethernet0/0
+R9#
+R9#
+
+=== show ip route ===
+show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 7 subnets, 3 masks
+O        10.10.10.64/29 [110/11] via 10.10.10.117, 00:01:49, Ethernet0/0
+O        10.10.10.88/29 [110/11] via 10.10.10.117, 00:01:49, Ethernet0/0
+C        10.10.10.104/31 is directly connected, Serial2/1
+L        10.10.10.104/32 is directly connected, Serial2/1
+C        10.10.10.116/31 is directly connected, Ethernet0/0
+L        10.10.10.116/32 is directly connected, Ethernet0/0
+O IA     10.10.10.120/31 [110/74] via 10.10.10.105, 00:01:37, Serial2/1
+      200.200.204.0/32 is subnetted, 1 subnets
+S        200.200.204.10 [1/0] via 10.10.10.117
+R9#
+R9#
+
+=== show ntp status ===
+show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+nominal freq is 250.0000 Hz, actual freq is 250.0000 Hz, precision is 2**10
+ntp uptime is 14600 (1/100 of seconds), resolution is 4000
+reference time is 00000000.00000000 (02:00:00.000 EET Mon Jan 1 1900)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 2.20 msec, peer dispersion is 0.00 msec
+loopfilter state is 'FSET' (Drift set from file), drift is 0.000000000 s/s
+system poll interval is 64, never updated.
+R9#
+R9#
+
+=== show logging | include Log host|Trap logging ===
+show logging | include Log host|Trap logging
+    Trap logging: level informational, 54 message lines logged
+R9#
+R9#

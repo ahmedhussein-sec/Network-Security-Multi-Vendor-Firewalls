@@ -1,0 +1,198 @@
+=== get system status ===
+get system status
+
+Login incorrect
+
+
+FGT-HQ-1 login: set output standard
+Password: 
+
+
+=== get system ha status ===
+get system ha status
+
+��Login incorrect
+
+
+FGT-HQ-1 login: end
+Password: 
+
+
+=== diagnose sys ha status ===
+Login incorrect
+
+
+FGT-HQ-1 login: get system status
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: get system ha status
+Password: 
+
+
+=== get system interface physical ===
+get system interface physical
+
+Login incorrect
+
+
+FGT-HQ-1 login: diagnose sys ha status
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: get system interface physical
+Password: 
+
+
+=== get router info routing-table all ===
+get router info routing-table all
+
+Login incorrect
+
+
+FGT-HQ-1 login: get router info routing-table all
+Password: 
+
+
+=== get vpn ipsec tunnel summary ===
+get vpn ipsec tunnel summary
+
+Login incorrect
+
+
+FGT-HQ-1 login: get vpn ipsec tunnel summary
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== diagnose vpn ike gateway list ===
+diagnose vpn ike gateway list
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== diagnose vpn tunnel list ===
+diagnose vpn tunnel list
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== get firewall policy ===
+get firewall policy
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show firewall policy ===
+show firewall policy
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show system ha ===
+show system ha
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show system interface ===
+show system interface
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show vpn ipsec phase1-interface ===
+show vpn ipsec phase1-interface
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: ��
+
+=== show vpn ipsec phase2-interface ===
+show vpn ipsec phase2-interface
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show vpn ssl settings ===
+show vpn ssl settings
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show vpn ssl web portal ===
+show vpn ssl web portal
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show user ldap ===
+show user ldap
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show user fsso ===
+show user fsso
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show user group ===
+show user group
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show router static ===
+show router static
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show system ntp ===
+show system ntp
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 
+
+=== show log syslogd setting ===
+show log syslogd setting
+Password: 
+Login incorrect
+
+
+FGT-HQ-1 login: 

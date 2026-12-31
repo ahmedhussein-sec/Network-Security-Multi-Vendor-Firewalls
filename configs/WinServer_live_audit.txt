@@ -1,0 +1,96 @@
+﻿=== HOST & DOMAIN ===
+WIN2022-DC
+
+Name       Domain  PartOfDomain TotalPhysicalMemory
+----       ------  ------------ -------------------
+WIN2022-DC sec.lab         True          2146877440
+
+
+
+=== IPCONFIG /ALL ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : WIN2022-DC
+   Primary Dns Suffix  . . . . . . . : sec.lab
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : sec.lab
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-BC-35-0A
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::d120:f51f:e559:6cb8%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.10.10.66(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.248
+   Default Gateway . . . . . . . . . : 10.10.10.65
+   DHCPv6 IAID . . . . . . . . . . . : 100666409
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-BC-7A-C5-00-0C-29-BC-35-0A
+   DNS Servers . . . . . . . . . . . : ::1
+                                       10.10.10.66
+                                       127.0.0.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+=== KEY SERVICES ===
+
+Name           Status StartType
+----           ------ ---------
+ADWS          Running Automatic
+DNS           Running Automatic
+Fortinet_FSAE Running Automatic
+IAS           Stopped Automatic
+Netlogon      Running Automatic
+NTDS          Running Automatic
+W32Time       Running Automatic
+W3SVC         Running Automatic
+
+
+
+=== AD GROUP NetAdmins ===
+
+Name          SamAccountName ObjectClass
+----          -------------- -----------
+Administrator Administrator  user       
+admin         admin          user       
+Ahmed         Ahmed          user       
+
+
+
+=== NPS RADIUS CLIENTS ===
+
+Name Address      Enabled
+---- -------      -------
+R3   10.10.10.114    True
+C8K1 10.10.10.158    True
+
+
+
+=== IIS WEBSITES ===
+
+name             state   bindings                                               
+----             -----   --------                                               
+Default Web Site Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
+SecLab-Website   Started Microsoft.IIs.PowerShell.Framework.ConfigurationElement
+
+
+
+=== LISTENING PORTS ===
+
+LocalAddress LocalPort
+------------ ---------
+10.10.10.66         53
+::                  80
+0.0.0.0            389
+::                 443
+::                 636
+::                3389
+::                8000
+::                8080
+
+
+
