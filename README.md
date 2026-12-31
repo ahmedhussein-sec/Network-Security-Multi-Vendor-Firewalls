@@ -145,9 +145,7 @@ Central identity and logging hub (`10.10.10.66`) running **AD DS (`NTDS`/`ADWS`)
 
 ### Windows 10 x64 Admin Workstation (`DESKTOP-EVUL5J4` · `10.10.10.35`)
 
-<table>
-<tr><td><img src='screenshots/win10_01_desktop.png' width='100%' alt='Win10 Desktop'><br><sub><b>Win10 Desktop</b> — Area 4 (stale Sophos shortcut removed)</sub></td><td><img src='screenshots/win10_03_ipsec_audit.png' width='100%' alt='Win10 IPsec Audit'><br><sub><b>Live Audit</b> — <code>DESKTOP-EVUL5J4</code> (<code>10.10.10.35</code>), <code>FortiClient 7.0.14</code> <code>RA-VPN-IPsec</code>, zero SSL-VPN</sub></td></tr>
-</table>
+<p align='center'><img src='screenshots/win10_01_desktop.png' width='80%' alt='Win10 Desktop'><br><sub><b>Windows 10 Desktop (GUI)</b> — <code>DESKTOP-EVUL5J4</code> (<code>10.10.10.35</code>), <code>FortiClient VPN 7.0.14</code> installed, stale Sophos shortcut removed</sub></p>
 
 > **Live Audit Verified ([`configs/Win10_live_audit.txt`](configs/Win10_live_audit.txt)):** `FortiClient VPN 7.0.14.0585` · `RA-VPN-IPsec` (`10.10.10.117`, IKEv1 Aggressive, DH14, DES/SHA1, XAuth `ahmed`) · **0 SSL-VPN tunnels**.
 
