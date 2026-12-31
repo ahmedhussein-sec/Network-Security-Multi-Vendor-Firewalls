@@ -4958,192 +4958,6 @@
         "sgt": []
       },
       {
-        "policyid": 7,
-        "q_origin_key": 7,
-        "status": "disable",
-        "name": "SSL VPN to Lab",
-        "uuid": "73fcc710-02b2-51f2-3bf9-824fdd616e89",
-        "uuid-idx": 14738,
-        "srcintf": [
-          {
-            "name": "ssl.root",
-            "q_origin_key": "ssl.root"
-          }
-        ],
-        "dstintf": [
-          {
-            "name": "port2",
-            "q_origin_key": "port2"
-          },
-          {
-            "name": "port4",
-            "q_origin_key": "port4"
-          },
-          {
-            "name": "port3",
-            "q_origin_key": "port3"
-          }
-        ],
-        "action": "accept",
-        "nat64": "disable",
-        "nat46": "disable",
-        "ztna-status": "disable",
-        "srcaddr": [
-          {
-            "name": "all",
-            "q_origin_key": "all"
-          }
-        ],
-        "dstaddr": [
-          {
-            "name": "Lab Network",
-            "q_origin_key": "Lab Network"
-          }
-        ],
-        "srcaddr6": [],
-        "dstaddr6": [],
-        "ztna-ems-tag": [],
-        "ztna-geo-tag": [],
-        "internet-service": "disable",
-        "internet-service-name": [],
-        "internet-service-group": [],
-        "internet-service-custom": [],
-        "internet-service-custom-group": [],
-        "internet-service-src": "disable",
-        "internet-service-src-name": [],
-        "internet-service-src-group": [],
-        "internet-service-src-custom": [],
-        "internet-service-src-custom-group": [],
-        "reputation-minimum": 0,
-        "reputation-direction": "destination",
-        "src-vendor-mac": [],
-        "rtp-nat": "disable",
-        "rtp-addr": [],
-        "send-deny-packet": "disable",
-        "firewall-session-dirty": "check-all",
-        "schedule": "always",
-        "schedule-timeout": "disable",
-        "service": [
-          {
-            "name": "ALL",
-            "q_origin_key": "ALL"
-          }
-        ],
-        "tos": "0x00",
-        "tos-mask": "0x00",
-        "tos-negate": "disable",
-        "anti-replay": "enable",
-        "tcp-session-without-syn": "disable",
-        "geoip-anycast": "disable",
-        "geoip-match": "physical-location",
-        "dynamic-shaping": "disable",
-        "passive-wan-health-measurement": "disable",
-        "utm-status": "disable",
-        "inspection-mode": "flow",
-        "http-policy-redirect": "disable",
-        "ssh-policy-redirect": "disable",
-        "webproxy-profile": "",
-        "profile-type": "single",
-        "profile-group": "",
-        "profile-protocol-options": "default",
-        "ssl-ssh-profile": "no-inspection",
-        "av-profile": "",
-        "webfilter-profile": "",
-        "dnsfilter-profile": "",
-        "emailfilter-profile": "",
-        "dlp-sensor": "",
-        "file-filter-profile": "",
-        "ips-sensor": "",
-        "application-list": "",
-        "voip-profile": "",
-        "sctp-filter-profile": "",
-        "icap-profile": "",
-        "cifs-profile": "",
-        "videofilter-profile": "",
-        "waf-profile": "",
-        "ssh-filter-profile": "",
-        "logtraffic": "all",
-        "logtraffic-start": "disable",
-        "capture-packet": "disable",
-        "auto-asic-offload": "enable",
-        "wanopt": "disable",
-        "wanopt-detection": "active",
-        "wanopt-passive-opt": "default",
-        "wanopt-profile": "",
-        "wanopt-peer": "",
-        "webcache": "disable",
-        "webcache-https": "disable",
-        "webproxy-forward-server": "",
-        "traffic-shaper": "",
-        "traffic-shaper-reverse": "",
-        "per-ip-shaper": "",
-        "nat": "enable",
-        "permit-any-host": "disable",
-        "permit-stun-host": "disable",
-        "fixedport": "disable",
-        "ippool": "disable",
-        "poolname": [],
-        "poolname6": [],
-        "session-ttl": "0",
-        "vlan-cos-fwd": 255,
-        "vlan-cos-rev": 255,
-        "inbound": "disable",
-        "outbound": "enable",
-        "natinbound": "disable",
-        "natoutbound": "disable",
-        "fec": "disable",
-        "wccp": "disable",
-        "ntlm": "disable",
-        "ntlm-guest": "disable",
-        "ntlm-enabled-browsers": [],
-        "fsso-agent-for-ntlm": "",
-        "groups": [
-          {
-            "name": "SSL-VPN-Users",
-            "q_origin_key": "SSL-VPN-Users"
-          }
-        ],
-        "users": [],
-        "fsso-groups": [],
-        "auth-path": "disable",
-        "disclaimer": "disable",
-        "email-collect": "disable",
-        "vpntunnel": "",
-        "natip": "0.0.0.0 0.0.0.0",
-        "match-vip": "disable",
-        "match-vip-only": "disable",
-        "diffserv-forward": "disable",
-        "diffserv-reverse": "disable",
-        "diffservcode-forward": "000000",
-        "diffservcode-rev": "000000",
-        "tcp-mss-sender": 0,
-        "tcp-mss-receiver": 0,
-        "comments": "SSL VPN remote access to Lab (moved from SophosXG1)",
-        "label": "",
-        "global-label": "",
-        "auth-cert": "",
-        "auth-redirect-addr": "",
-        "redirect-url": "",
-        "identity-based-route": "",
-        "block-notification": "disable",
-        "custom-log-fields": [],
-        "replacemsg-override-group": "",
-        "srcaddr-negate": "disable",
-        "dstaddr-negate": "disable",
-        "service-negate": "disable",
-        "internet-service-negate": "disable",
-        "internet-service-src-negate": "disable",
-        "timeout-send-rst": "disable",
-        "captive-portal-exempt": "disable",
-        "decrypted-traffic-mirror": "",
-        "dsri": "disable",
-        "radius-mac-auth-bypass": "disable",
-        "delay-tcp-npu-session": "disable",
-        "vlan-filter": "",
-        "sgt-check": "disable",
-        "sgt": []
-      },
-      {
         "policyid": 8,
         "q_origin_key": 8,
         "status": "enable",
@@ -6369,12 +6183,7 @@
       "login-block-time": 60,
       "login-timeout": 30,
       "dtls-hello-timeout": 10,
-      "tunnel-ip-pools": [
-        {
-          "name": "SSLVPN_TUNNEL_ADDR1",
-          "q_origin_key": "SSLVPN_TUNNEL_ADDR1"
-        }
-      ],
+      "tunnel-ip-pools": [],
       "tunnel-ipv6-pools": [],
       "dns-suffix": "sec.lab",
       "dns-server1": "10.10.10.66",
@@ -6394,46 +6203,13 @@
       "port-precedence": "enable",
       "auto-tunnel-static-route": "enable",
       "header-x-forwarded-for": "add",
-      "source-interface": [
-        {
-          "name": "port3",
-          "q_origin_key": "port3"
-        }
-      ],
-      "source-address": [
-        {
-          "name": "all",
-          "q_origin_key": "all"
-        }
-      ],
+      "source-interface": [],
+      "source-address": [],
       "source-address-negate": "disable",
       "source-address6": [],
       "source-address6-negate": "disable",
-      "default-portal": "full-access",
-      "authentication-rule": [
-        {
-          "id": 1,
-          "q_origin_key": 1,
-          "source-interface": [],
-          "source-address": [],
-          "source-address-negate": "disable",
-          "source-address6": [],
-          "source-address6-negate": "disable",
-          "users": [],
-          "groups": [
-            {
-              "name": "SSL-VPN-Users",
-              "q_origin_key": "SSL-VPN-Users"
-            }
-          ],
-          "portal": "full-access",
-          "realm": "",
-          "client-cert": "disable",
-          "user-peer": "",
-          "cipher": "any",
-          "auth": "any"
-        }
-      ],
+      "default-portal": "",
+      "authentication-rule": [],
       "dtls-tunnel": "disable",
       "dtls-max-proto-ver": "dtls1-2",
       "dtls-min-proto-ver": "dtls1-0",
@@ -6510,46 +6286,6 @@
           {
             "name": "vpnadmin",
             "q_origin_key": "vpnadmin"
-          }
-        ],
-        "match": [],
-        "user-id": "email",
-        "password": "auto-generate",
-        "user-name": "disable",
-        "sponsor": "optional",
-        "company": "optional",
-        "email": "enable",
-        "mobile-phone": "disable",
-        "sms-server": "fortiguard",
-        "sms-custom-server": "",
-        "expire-type": "immediately",
-        "expire": 14400,
-        "max-accounts": 0,
-        "multiple-guest-add": "disable",
-        "guest": []
-      },
-      {
-        "name": "SSL-VPN-Users",
-        "q_origin_key": "SSL-VPN-Users",
-        "id": 2,
-        "group-type": "firewall",
-        "authtimeout": 0,
-        "auth-concurrent-override": "disable",
-        "auth-concurrent-value": 0,
-        "http-digest-realm": "",
-        "sso-attribute-value": "",
-        "member": [
-          {
-            "name": "WinServer-LDAP",
-            "q_origin_key": "WinServer-LDAP"
-          },
-          {
-            "name": "vpnadmin",
-            "q_origin_key": "vpnadmin"
-          },
-          {
-            "name": "ahmed",
-            "q_origin_key": "ahmed"
           }
         ],
         "match": [],
