@@ -1,0 +1,861 @@
+================ IPS1# show version ================
+show version
+Application Partition:
+
+Cisco Intrusion Prevention System, Version 7.1(11)E4
+
+Host:                                           
+    Realm Keys          key1.0                  
+Signature Definition:                           
+    Signature Update    S926.0     2016-06-14   
+OS Version:             2.6.29.1                
+Platform:               unknown                 
+Sensor up-time is 3 min.
+
+
+Using 1598M out of 1878M bytes of available memory (85% usage)
+system is using 28.9M out of 160.0M bytes of available disk space (18% usage)
+application-data is using 72.3M out of 376.8M bytes of available disk space (20% usage)
+boot is using 55.8M out of 70.7M bytes of available disk space (83% usage)
+
+
+MainApp            S-2015_11_30_11_31_7_1_10_26   (Release)   2015-11-30T11:36:09-0800   Running   
+AnalysisEngine     S-2015_11_30_11_31_7_1_10_26   (Release)   2015-11-30T11:36:09-0800   Running   
+CollaborationApp   S-2015_11_30_11_31_7_1_10_26   (Release)   2015-11-30T11:36:09-0800   Running   
+CLI                S-2015_11_30_11_31_7_1_10_26   (Release)   2015-11-30T11:36:09-0800             
+
+Upgrade History:
+
+* IPS-K9-7.1-11-E4          08:02:07 UTC Sat Jan 03 2015   
+  IPS-sig-S926-req-E4.pkg   20:40:16 UTC Tue Jun 21 2016   
+
+Recovery Partition Version 1.1 - 7.1(11)E4
+
+Host Certificate Valid from: 22-Dec-2026 to 22-Dec-2028
+
+IPS1#
+
+================ IPS1# show interfaces ================
+show interfaces
+Interface Statistics
+   Total Packets Received = 111
+   Total Bytes Received = 0
+   Missed Packet Percentage = 0
+   Current Bypass Mode = Auto_off
+MAC statistics from interface Management0/0
+   Interface function = Command-control interface
+   Description = 
+   Media Type = TX
+   Default Vlan = 0
+   Link Status = Up
+   Link Speed = Auto_1000
+   Link Duplex = Auto_Full
+   Total Packets Received = 542
+   Total Bytes Received = 0
+   Total Multicast Packets Received = 0
+   Total Receive Errors = 0
+   Total Receive FIFO Overruns = 0
+   Total Packets Transmitted = 1218
+   Total Bytes Transmitted = 0
+   Total Transmit Errors = 0
+   Total Transmit FIFO Overruns = 0
+MAC statistics from interface GigabitEthernet0/0
+   Interface function = Sensing interface
+Description = 
+   Media Type = TX
+   Default Vlan = 0
+   Inline Mode = Paired with interface GigabitEthernet0/1
+   Pair Status = Up
+   Hardware Bypass Capable = No
+   Hardware Bypass Paired = N/A
+   Link Status = Up
+   Admin Enabled Status = Enabled
+   Link Speed = Auto_1000
+   Link Duplex = Auto_Full
+   Missed Packet Percentage = 0
+   Total Packets Received = 12
+   Total Bytes Received = 0
+   Total Multicast Packets Received = 0
+   Total Broadcast Packets Received = 0
+   Total Jumbo Packets Received = 0
+   Total Undersize Packets Received = 0
+   Total Receive Errors = 0
+   Total Receive FIFO Overruns = 0
+   Total Packets Transmitted = 94
+   Total Bytes Transmitted = 0
+   Total Multicast Packets Transmitted = 0
+   Total Broadcast Packets Transmitted = 0
+Total Jumbo Packets Transmitted = 0
+   Total Undersize Packets Transmitted = 0
+   Total Transmit Errors = 0
+   Total Transmit FIFO Overruns = 0
+MAC statistics from interface GigabitEthernet0/1
+   Interface function = Sensing interface
+   Description = 
+   Media Type = TX
+   Default Vlan = 0
+   Inline Mode = Paired with interface GigabitEthernet0/0
+   Pair Status = Up
+   Hardware Bypass Capable = No
+   Hardware Bypass Paired = N/A
+   Link Status = Up
+   Admin Enabled Status = Enabled
+   Link Speed = Auto_1000
+   Link Duplex = Auto_Full
+   Missed Packet Percentage = 0
+   Total Packets Received = 99
+   Total Bytes Received = 0
+   Total Multicast Packets Received = 0
+   Total Broadcast Packets Received = 0
+   Total Jumbo Packets Received = 0
+   Total Undersize Packets Received = 0
+Total Receive Errors = 0
+   Total Receive FIFO Overruns = 0
+   Total Packets Transmitted = 1
+   Total Bytes Transmitted = 0
+   Total Multicast Packets Transmitted = 0
+   Total Broadcast Packets Transmitted = 0
+   Total Jumbo Packets Transmitted = 0
+   Total Undersize Packets Transmitted = 0
+   Total Transmit Errors = 0
+   Total Transmit FIFO Overruns = 0
+MAC statistics from interface GigabitEthernet0/2
+   Interface function = Sensing interface
+   Description = 
+   Media Type = TX
+   Default Vlan = 0
+   Inline Mode = Unpaired
+   Pair Status = N/A
+   Hardware Bypass Capable = No
+   Hardware Bypass Paired = N/A
+   Link Status = Down
+   Admin Enabled Status = Disabled
+   Link Speed = N/A
+   Link Duplex = N/A
+   Missed Packet Percentage = 0
+Total Packets Received = 0
+   Total Bytes Received = 0
+   Total Multicast Packets Received = 0
+   Total Broadcast Packets Received = 0
+   Total Jumbo Packets Received = 0
+   Total Undersize Packets Received = 0
+   Total Receive Errors = 0
+   Total Receive FIFO Overruns = 0
+   Total Packets Transmitted = 0
+   Total Bytes Transmitted = 0
+   Total Multicast Packets Transmitted = 0
+   Total Broadcast Packets Transmitted = 0
+   Total Jumbo Packets Transmitted = 0
+   Total Undersize Packets Transmitted = 0
+   Total Transmit Errors = 0
+   Total Transmit FIFO Overruns = 0
+MAC statistics from interface GigabitEthernet0/3
+   Interface function = Sensing interface
+   Description = 
+   Media Type = TX
+   Default Vlan = 0
+   Inline Mode = Unpaired
+   Pair Status = N/A
+   Hardware Bypass Capable = No
+Hardware Bypass Paired = N/A
+   Link Status = Down
+   Admin Enabled Status = Disabled
+   Link Speed = N/A
+   Link Duplex = N/A
+   Missed Packet Percentage = 0
+   Total Packets Received = 0
+   Total Bytes Received = 0
+   Total Multicast Packets Received = 0
+   Total Broadcast Packets Received = 0
+   Total Jumbo Packets Received = 0
+   Total Undersize Packets Received = 0
+   Total Receive Errors = 0
+   Total Receive FIFO Overruns = 0
+   Total Packets Transmitted = 0
+   Total Bytes Transmitted = 0
+   Total Multicast Packets Transmitted = 0
+   Total Broadcast Packets Transmitted = 0
+   Total Jumbo Packets Transmitted = 0
+   Total Undersize Packets Transmitted = 0
+   Total Transmit Errors = 0
+   Total Transmit FIFO Overruns = 0
+IPS1#
+
+================ IPS1# show interfaces brief ================
+show interfaces brief
+CC   Interface            Sensing State   Link   Inline Mode                                Pair Status   
+*    Management0/0        Disabled        Up                                                              
+     GigabitEthernet0/0   Enabled         Up     Paired with interface GigabitEthernet0/1   Up            
+     GigabitEthernet0/1   Enabled         Up     Paired with interface GigabitEthernet0/0   Up            
+     GigabitEthernet0/2   Disabled        Down   Unpaired                                   N/A           
+     GigabitEthernet0/3   Disabled        Down   Unpaired                                   N/A           
+IPS1#
+
+================ IPS1# show statistics virtual-sensor ================
+show statistics virtual-sensor
+Virtual Sensor Statistics
+   Statistics for Virtual Sensor vs0
+      Name of current Signature-Defintion instance = sig0
+      Name of current Event-Action-Rules instance = rules0
+      List of interfaces monitored by this virtual sensor = pair-1 subinterface 0
+      General Statistics for this Virtual Sensor
+         Number of seconds since a reset of the statistics = 181
+         MemoryAlloPercent = 22
+         MemoryUsedPercent = 20
+         MemoryMaxCapacity = 1350000
+         MemoryMaxHighUsed = 282655
+         MemoryCurrentAllo = 300801
+         MemoryCurrentUsed = 282655
+         Inspection Load Percentage = 0
+         Total packets processed since reset = 95
+         Total IP packets processed since reset = 12
+         Total IPv4 packets processed since reset = 12
+         Total IPv6 packets processed since reset = 0
+         Total IPv6 AH packets processed since reset = 0
+         Total IPv6 ESP packets processed since reset = 0
+         Total IPv6 Fragment packets processed since reset = 0
+         Total IPv6 Routing Header packets processed since reset = 0
+         Total IPv6 ICMP packets processed since reset = 0
+         Total packets that were not IP processed since reset = 83
+Total TCP packets processed since reset = 0
+         Total UDP packets processed since reset = 0
+         Total ICMP packets processed since reset = 12
+         Total packets that were not TCP, UDP, or ICMP processed since reset = 0
+         Total ARP packets processed since reset = 2
+         Total ISL encapsulated packets processed since reset = 0
+         Total 802.1q encapsulated packets processed since reset = 0
+         Total GRE Packets processed since reset = 0
+         Total GRE Fragment Packets processed since reset = 0
+         Total GRE Packets skipped since reset = 0
+         Total GRE Packets with Bad Header skipped since reset = 0
+         Total IpIp Packets with Bad Header skipped since reset = 0
+         Total Encapsulated Tunnel Packets with Bad Header skipped since reset = 0
+         Total packets with bad IP checksums processed since reset = 0
+         Total packets with bad layer 4 checksums processed since reset = 0
+         Total cross queue TCP packets processed since reset = 0
+         Total cross queue UDP packets processed since reset = 0
+         HTTP transfer encoding errors = 0
+         HTTP content encoding errors = 0
+         HTTP character encoding errors = 0
+         HTTP connection out of sync = 0
+         HTTP pipelining or persistence out of sync = 0
+         Total number of bytes processed since reset = 6288
+         The rate of packets per second since reset = 0
+The rate of bytes per second since reset = 34
+         The average bytes per packet since reset = 66
+      Denied Address Information
+         Number of Active Denied Attackers = 0
+         Number of Denied Attackers Inserted = 0
+         Number of Denied Attacker Victim Pairs Inserted = 0
+         Number of Denied Attacker Service Pairs Inserted = 0
+         Number of Denied Attackers Total Hits = 0
+         Number of times max-denied-attackers limited creation of new entry = 0
+         Number of exec Clear commands during uptime = 0
+      Denied Attackers and hit count for each.
+      Denied Attackers with percent denied and hit count for each.
+   
+
+      AlarmDB Statistics for this Virtual Sensor
+         Total IP nodes keyed on both IP addresses since reset = 2
+         Active IP nodes keyed on both IP addresses = 2
+         IP nodes prevented since reset = 0
+      The Signature Database Statistics.
+         The Number of each type of node active in the system
+            Total nodes active = 0
+            TCP nodes keyed on both IP addresses and both ports = 0
+            UDP nodes keyed on both IP addresses and both ports = 0
+            IP nodes keyed on both IP addresses = 0
+The number of each type of node inserted since reset
+            Total nodes inserted = 15
+            TCP nodes keyed on both IP addresses and both ports = 0
+            UDP nodes keyed on both IP addresses and both ports = 0
+            IP nodes keyed on both IP addresses = 3
+         The rate of nodes per second for each time since reset
+            Nodes per second = 0
+            TCP nodes keyed on both IP addresses and both ports per second = 0
+            UDP nodes keyed on both IP addresses and both ports per second = 0
+            IP nodes keyed on both IP addresses per second = 0
+         The number of root nodes forced to expire because of memory constraints
+            TCP nodes keyed on both IP addresses and both ports = 0
+         Packets dropped because they would exceed Database insertion rate limits = 0
+      Fragment Reassembly Unit Statistics for this Virtual Sensor
+         Number of fragments currently in FRU = 0
+         Number of datagrams currently in FRU = 0
+         Number of fragments received since reset = 0
+         Number of fragments forwarded since reset = 0
+         Number of fragments dropped since last reset = 0
+         Number of fragments modified since last reset = 0
+         Number of complete datagrams reassembled since last reset = 0
+         Fragments hitting too many fragments condition since last reset = 0
+         Number of overlapping fragments since last reset = 0
+         Number of Datagrams too big since last reset = 0
+Number of overwriting fragments since last reset = 0
+         Number of Inital fragment missing since last reset = 0
+         Fragments hitting the max partial dgrams limit since last reset = 0
+         Fragments too small since last reset = 0
+         Too many fragments per dgram limit since last reset = 0
+         Number of datagram reassembly timeout since last reset = 0
+         Too many fragments claiming to be the last since last reset = 0
+         Fragments with bad fragment flags since last reset = 0
+      TCP Normalizer stage statistics
+         Packets Input = 0
+         Packets Modified = 0
+         Dropped packets from queue = 0
+         Dropped packets due to deny-connection = 0
+         Duplicate Packets = 0
+         Current Streams = 0
+         Current Streams Closed = 0
+         Current Streams Closing = 0
+         Current Streams Embryonic = 0
+         Current Streams Established = 0
+         Current Streams Denied = 0
+         Total SendAck Limited Packets = 0
+         Total SendAck Limited Streams = 0
+         Total SendAck Packets Sent = 0
+      Statistics for the TCP Stream Reassembly Unit
+Current Statistics for the TCP Stream Reassembly Unit
+            TCP streams currently in the embryonic state = 0
+            TCP streams currently in the established state = 0
+            TCP streams currently in the closing state = 0
+            TCP streams currently in the system = 0
+            TCP Packets currently queued for reassembly = 0
+         Cumulative Statistics for the TCP Stream Reassembly Unit since reset
+            TCP streams that have been tracked since last reset = 0
+            TCP streams that had a gap in the sequence jumped = 0
+            TCP streams that was abandoned due to a gap in the sequence = 0
+            TCP packets that arrived out of sequence order for their stream = 0
+            TCP packets that arrived out of state order for their stream = 0
+            The rate of TCP connections tracked per second since reset = 0
+      SigEvent Preliminary Stage Statistics
+         Number of Alerts received = 14
+         Number of Alerts Consumed by AlertInterval = 0
+         Number of Alerts Consumed by Event Count = 0
+         Number of FireOnce First Alerts = 0
+         Number of FireOnce Intermediate Alerts = 0
+         Number of Summary First Alerts  = 2
+         Number of Summary Intermediate Alerts  = 10
+         Number of Regular Summary Final Alerts  = 2
+         Number of Global Summary Final Alerts  = 0
+         Number of Active SigEventDataNodes  = 3
+Number of Alerts Output for further processing = 14
+         Per-Signature SigEvent count since reset
+            Sig 2004.0 = 14
+      SigEvent Action Override Stage Statistics
+         Number of Alerts received to Action Override Processor = 14
+         Number Of Meta Components Input = 0
+         Number of Alerts where an override was applied = 0
+         Number of Alerts where a Trait override was applied = 0
+         Actions Added
+            deny-attacker-inline = 0
+            deny-attacker-victim-pair-inline = 0
+            deny-attacker-service-pair-inline = 0
+            deny-connection-inline = 0
+            deny-packet-inline = 0
+            modify-packet-inline = 0
+            log-attacker-packets = 0
+            log-pair-packets = 0
+            log-victim-packets = 0
+            produce-alert = 0
+            produce-verbose-alert = 0
+            request-block-connection = 0
+            request-block-host = 0
+            request-snmp-trap = 0
+            reset-tcp-connection = 0
+request-rate-limit = 0
+      SigEvent Action Filter Stage Statistics
+         Number of Alerts received to Action Filter Processor = 0
+         Number of Alerts where an action was filtered = 0
+         Number of Filter Line matches = 0
+         Number of Filter Line matches causing decreased DenyPercentage = 0
+         Actions Filtered
+            deny-attacker-inline = 0
+            deny-attacker-victim-pair-inline = 0
+            deny-attacker-service-pair-inline = 0
+            deny-connection-inline = 0
+            deny-packet-inline = 0
+            modify-packet-inline = 0
+            log-attacker-packets = 0
+            log-pair-packets = 0
+            log-victim-packets = 0
+            produce-alert = 0
+            produce-verbose-alert = 0
+            request-block-connection = 0
+            request-block-host = 0
+            request-snmp-trap = 0
+            reset-tcp-connection = 0
+            request-rate-limit = 0
+         Filter Hit Counts
+SigEvent Action Handling Stage Statistics.
+         Number of Alerts received to Action Handling Processor = 14
+         Number of Alerts where produceAlert was forced = 0
+         Number of Alerts where produceAlert was off = 0
+         Number of Alerts using Auto One Way Reset = 0
+         Actions Performed
+            deny-attacker-inline = 0
+            deny-attacker-victim-pair-inline = 0
+            deny-attacker-service-pair-inline = 0
+            deny-connection-inline = 0
+            deny-packet-inline = 12
+            modify-packet-inline = 0
+            log-attacker-packets = 0
+            log-pair-packets = 0
+            log-victim-packets = 0
+            produce-alert = 4
+            produce-verbose-alert = 0
+            request-block-connection = 0
+            request-block-host = 0
+            request-snmp-trap = 0
+            reset-tcp-connection = 0
+            request-rate-limit = 0
+         Deny Actions Requested in Promiscuous Mode
+            deny-packet not performed = 0
+deny-connection not performed = 0
+            deny-attacker not performed = 0
+            deny-attacker-victim-pair not performed = 0
+            deny-attacker-service-pair not performed = 0
+            modify-packet not performed = 0
+         Number of Alerts where deny-connection was forced for deny-packet action = 0
+         Number of Alerts where deny-packet was forced for non-TCP deny-connection action = 0
+      Anomaly Detection Statistics
+         Number of Received Packets:
+            TCP = 0
+            UDP = 0
+            Other = 0
+            TOTAL = 0
+         Number of Overrun Packets:
+            TCP = 0
+            UDP = 0
+            Other = 0
+            TOTAL = 0
+         Number of Ignored Packets = 0
+         Number of Events = 0
+         Number of Recurrent Events:
+            TCP = 0
+            UDP = 0
+            Other = 0
+TOTAL = 0
+         Number of Worms = 0
+         Number of Scanners = 0
+         Number of Scanners Under Worm = 0
+         Internal Zone
+            Number of Events:
+               TCP = 0
+               UDP = 0
+               Other = 0
+               TOTAL = 0
+            Number of Overrun Events:
+               TCP = 0
+               UDP = 0
+               Other = 0
+               TOTAL = 0
+         External Zone
+            Number of Events:
+               TCP = 0
+               UDP = 0
+               Other = 0
+               TOTAL = 0
+            Number of Overrun Events:
+               TCP = 0
+               UDP = 0
+Other = 0
+               TOTAL = 0
+         Illegal Zone
+            Number of Events:
+               TCP = 0
+               UDP = 0
+               Other = 0
+               TOTAL = 0
+            Number of Overrun Events:
+               TCP = 0
+               UDP = 0
+               Other = 0
+               TOTAL = 0
+         Global Utilization Percentage
+            Unestablished Connections DB
+               TCP = 0
+               UDP = 0
+               Other = 0
+            Recurrent Events DB
+               TCP = 0
+               UDP = 0
+               Other = 0
+            Scanners DB
+               TCP = 0
+UDP = 0
+               Other = 0
+IPS1#
+
+================ IPS1# show statistics analysis-engine ================
+show statistics analysis-engine
+Analysis Engine Statistics
+   Number of seconds since service started = 188
+   Processing Load Percentage
+         Thread    5 sec   1 min   5 min   
+         0         1       1       24      
+         Average   1       1       24      
+
+   The rate of TCP connections tracked per second = 0
+   The rate of packets per second = 0
+   The rate of bytes per second = 34
+   Receiver Statistics
+      Total number of packets processed since reset = 98
+      Total number of IP packets processed since reset = 12
+   Transmitter Statistics
+      Total number of packets transmitted = 86
+      Total number of packets denied = 12
+      Total number of packets reset = 0
+   Fragment Reassembly Unit Statistics
+      Number of fragments currently in FRU = 0
+      Number of datagrams currently in FRU = 0
+   TCP Stream Reassembly Unit Statistics
+      TCP streams currently in the embryonic state = 0
+      TCP streams currently in the established state = 0
+      TCP streams currently in the closing state = 0
+TCP streams currently in the system = 0
+      TCP Packets currently queued for reassembly = 0
+   The Signature Database Statistics.
+      Total nodes active = 0
+      TCP nodes keyed on both IP addresses and both ports = 0
+      UDP nodes keyed on both IP addresses and both ports = 0
+      IP nodes keyed on both IP addresses = 0
+   Statistics for Signature Events
+      Number of SigEvents since reset = 14
+   Statistics for Actions executed on a SigEvent
+      Number of Alerts written to the IdsEventStore = 4
+   Inspection Stats
+         Inspector        active   call   create   delete   createPct   callPct   
+         AtomicAdvanced   1        12     1        0        1           12        
+         SweepICMP        0        12     3        3        3           12        
+
+   GlobalCorrelationStats
+      SwVersion = 7.1(11)E4
+      SigVersion = 926.0
+      DatabaseRecordCount = 0
+      DatabaseVersion = 0
+      RuleVersion = 0
+      ReputationFilterVersion = 0
+      AlertsWithHit = 0
+AlertsWithMiss = 0
+      AlertsWithModifiedRiskRating = 0
+      AlertsWithGlobalCorrelationDenyAttacker = 0
+      AlertsWithGlobalCorrelationDenyPacket = 0
+      AlertsWithGlobalCorrelationOtherAction = 0
+      AlertsWithAuditRepDenies = 0
+      ReputationForcedAlerts = 0
+      EventStoreInsertTotal = 0
+      EventStoreInsertWithHit = 0
+      EventStoreInsertWithMiss = 0
+      EventStoreDenyFromGlobalCorrelation = 0
+      EventStoreDenyFromOverride = 0
+      EventStoreDenyFromOverlap = 0
+      EventStoreDenyFromOther = 0
+      ReputationFilterDataSize = 0
+      ReputationFilterPacketsInput = 0
+      ReputationFilterRuleMatch = 0
+      DenyFilterHitsNormal = 0
+      DenyFilterHitsGlobalCorrelation = 0
+      SimulatedReputationFilterPacketsInput = 0
+      SimulatedReputationFilterRuleMatch = 0
+      SimulatedDenyFilterInsert = 0
+      SimulatedDenyFilterPacketsInput = 0
+      SimulatedDenyFilterRuleMatch = 0
+TcpDeniesDueToGlobalCorrelation = 0
+      TcpDeniesDueToOverride = 0
+      TcpDeniesDueToOverlap = 0
+      TcpDeniesDueToOther = 0
+      SimulatedTcpDeniesDueToGlobalCorrelation = 0
+      SimulatedTcpDeniesDueToOverride = 0
+      SimulatedTcpDeniesDueToOverlap = 0
+      SimulatedTcpDeniesDueToOther = 0
+      LateStageDenyDueToGlobalCorrelation = 0
+      LateStageDenyDueToOverride = 0
+      LateStageDenyDueToOverlap = 0
+      LateStageDenyDueToOther = 0
+      SimulatedLateStageDenyDueToGlobalCorrelation = 0
+      SimulatedLateStageDenyDueToOverride = 0
+      SimulatedLateStageDenyDueToOverlap = 0
+      SimulatedLateStageDenyDueToOther = 0
+      AlertHistogram
+      RiskHistogramEarlyStage
+      RiskHistogramLateStage
+      ConfigAggressiveMode = 0
+      ConfigAuditMode = 0
+   MaliciousSiteDenyHitCounts
+   MaliciousSiteDenyHitCountsAUDIT
+IPS1#
+
+================ IPS1# show statistics host ================
+show statistics host
+General Statistics
+   Last Change To Host Config (UTC) = 22-Dec-2026 04:49:38
+   Command Control Port Device = Management0/0
+Network Statistics
+    = ma0_0     Link encap:Ethernet  HWaddr 0C:AA:6A:90:00:00
+    =           inet addr:192.168.122.104  Bcast:192.168.122.255  Mask:255.255.255.0
+    =           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+    =           RX packets:548 errors:0 dropped:0 overruns:0 frame:0
+    =           TX packets:1229 errors:0 dropped:0 overruns:0 carrier:0
+    =           collisions:0 txqueuelen:1000
+    =           RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+    =           Base address:0xc000 Memory:fe940000-fe960000
+NTP Statistics
+   status = Not applicable
+Memory Usage
+   usedBytes = 1675567104
+   freeBytes = 294043648
+   Cache = 99741696
+   totalBytes = 1969610752
+CPU Statistics
+   Note: CPU Usage statistics are not a good indication of the sensor processing load. The Inspection Load Percentage in the output of 'show inspection-load' should be used instead.
+   Usage over last 5 seconds = 0
+   Usage over last minute = 0
+   Usage over last 5 minutes = 16
+Memory Statistics
+   Memory usage (bytes) = 1675567104
+   Cache = 99741696
+   Memory free (bytes) = 294043648
+Auto Update Statistics
+   lastDirectoryReadAttempt = N/A
+   lastDownloadAttempt = N/A
+   lastInstallAttempt = N/A
+   nextAttempt = N/A
+Auxilliary Processors Installed
+IPS1#
+
+================ IPS1# show users all ================
+show users all
+    CLI ID   User      Privilege       
+*   1351     cisco     administrator   
+             service   service         
+IPS1#
+
+================ IPS1# show configuration ================
+show configuration
+                                       ! ------------------------------
+! Current configuration last modified Sat Jan 02 11:54:14 2027
+! ------------------------------
+! Version 7.1(11)
+! Host:                                         
+!     Realm Keys          key1.0                
+! Signature Definition:                         
+!     Signature Update    S926.0   2016-06-14   
+! ------------------------------
+service interface
+physical-interfaces GigabitEthernet0/0 
+admin-state enabled
+exit
+physical-interfaces GigabitEthernet0/1 
+admin-state enabled
+exit
+inline-interfaces pair-1 
+interface1 GigabitEthernet0/0
+interface2 GigabitEthernet0/1
+exit
+exit
+! ------------------------------
+service authentication
+exit
+! ------------------------------
+service event-action-rules rules0
+filters edit ALLOW_AREA5_OUT 
+signature-id-range 2004-2004
+attacker-address-range 10.10.10.58-10.10.10.62
+actions-to-remove deny-packet-inline
+filter-item-status Enabled
+exit
+filters move ALLOW_AREA5_OUT begin 
+exit
+! ------------------------------
+service host
+network-settings
+host-ip 192.168.122.104/24,192.168.122.1
+host-name IPS1
+telnet-option disabled
+access-list 0.0.0.0/0 
+dns-primary-server disabled
+dns-secondary-server disabled
+dns-tertiary-server disabled
+exit
+time-zone-settings
+offset 0
+standard-time-zone-name UTC
+exit
+exit
+! ------------------------------
+service logger
+exit
+! ------------------------------
+service network-access
+exit
+! ------------------------------
+service notification
+exit
+! ------------------------------
+service signature-definition sig0
+signatures 2004 0 
+engine atomic-ip
+event-action produce-alert|deny-packet-inline
+exit
+status
+enabled true
+retired false
+exit
+exit
+exit
+! ------------------------------
+service ssh-known-hosts
+exit
+! ------------------------------
+service trusted-certificates
+exit
+! ------------------------------
+service web-server
+enable-tls true
+exit
+! ------------------------------
+service anomaly-detection ad0
+exit
+! ------------------------------
+service external-product-interface
+exit
+! ------------------------------
+service health-monitor
+license-expiration-policy
+enable false
+exit
+exit
+! ------------------------------
+service global-correlation
+exit
+! ------------------------------
+service aaa
+exit
+! ------------------------------
+service analysis-engine
+virtual-sensor vs0 
+logical-interface pair-1 
+exit
+exit
+IPS1#
+
+================ IPS1# show events alert past 00:30:00 ================
+show events alert past 00:30:00
+
+evIdsAlert: eventId=1463730602693089101 severity=informational vendor=Cisco 
+  originator: 
+    hostId: IPS1
+    appName: sensorApp
+    appInstanceId: 1214
+  time: 2027/01/02 11:52:36 2027/01/02 11:52:36 UTC
+  signature: description=ICMP Echo Request id=2004 created=20001127 type=other version=S666 
+    subsigId: 0
+    sigDetails: ICMP Echo Request
+  interfaceGroup: vs0
+  vlan: 0
+  participants: 
+    attacker: 
+      addr: locality=OUT 10.10.10.58
+    target: 
+      addr: locality=OUT 10.10.10.57
+      os: idSource=unknown relevance=relevant type=unknown 
+  actions: 
+    deniedPacket: true
+  riskRatingValue: attackRelevanceRating=relevant targetValueRating=medium 35
+  threatRatingValue: 0
+  interface: ge0_1
+  protocol: icmp
+evIdsAlert: eventId=1463730602693089126 severity=informational vendor=Cisco 
+  originator: 
+    hostId: IPS1
+    appName: sensorApp
+    appInstanceId: 1214
+  time: 2027/01/02 11:53:06 2027/01/02 11:53:06 UTC
+  signature: description=ICMP Echo Request id=2004 created=20001127 type=other version=S666 
+    subsigId: 0
+    sigDetails: ICMP Echo Request
+  interfaceGroup: vs0
+  vlan: 0
+  participants: 
+    attacker: 
+      addr: locality=OUT 10.10.10.58
+    target: 
+      addr: locality=OUT 10.10.10.57
+      os: idSource=unknown relevance=relevant type=unknown 
+  summary: final=true initialAlert=1463730602693089101 summaryType=Regular 4
+  alertDetails: Regular Summary: 4 events this interval ; 
+  riskRatingValue: attackRelevanceRating=relevant targetValueRating=medium 35
+  threatRatingValue: 35
+  interface: ge0_1
+protocol: icmp
+
+
+evIdsAlert: eventId=1463730602693089167 severity=informational vendor=Cisco 
+  originator: 
+    hostId: IPS1
+    appName: sensorApp
+    appInstanceId: 1214
+  time: 2027/01/02 11:54:05 2027/01/02 11:54:05 UTC
+  signature: description=ICMP Echo Request id=2004 created=20001127 type=other version=S666 
+    subsigId: 0
+    sigDetails: ICMP Echo Request
+  interfaceGroup: vs0
+  vlan: 0
+  participants: 
+    attacker: 
+      addr: locality=OUT 10.10.10.57
+    target: 
+      addr: locality=OUT 10.10.10.58
+      os: idSource=unknown relevance=relevant type=unknown 
+  actions: 
+    deniedPacket: true
+  riskRatingValue: attackRelevanceRating=relevant targetValueRating=medium 35
+  threatRatingValue: 0
+interface: ge0_0
+  protocol: icmp
+
+
+evIdsAlert: eventId=1463730602693089232 severity=informational vendor=Cisco 
+  originator: 
+    hostId: IPS1
+    appName: sensorApp
+    appInstanceId: 1214
+  time: 2027/01/02 11:54:36 2027/01/02 11:54:36 UTC
+  signature: description=ICMP Echo Request id=2004 created=20001127 type=other version=S666 
+    subsigId: 0
+    sigDetails: ICMP Echo Request
+  interfaceGroup: vs0
+  vlan: 0
+  participants: 
+    attacker: 
+      addr: locality=OUT 10.10.10.57
+    target: 
+      addr: locality=OUT 10.10.10.58
+      os: idSource=unknown relevance=relevant type=unknown 
+  summary: final=true initialAlert=1463730602693089167 summaryType=Regular 8
+  alertDetails: Regular Summary: 8 events this interval ; 
+  riskRatingValue: attackRelevanceRating=relevant targetValueRating=medium 35
+threatRatingValue: 35
+  interface: ge0_0
+  protocol: icmp
+
+IPS1#
+
+================ LIVE INLINE VERIFICATION (PC2 -> R4 ALLOWED | R4 -> PC2 BLOCKED) ================
+[PC2 10.10.10.58 -> R4 10.10.10.57 — Outbound Area 5 Allowed via ALLOW_AREA5_OUT]
+ping 10.10.10.57 -c 4
+
+84 bytes from 10.10.10.57 icmp_seq=1 ttl=255 time=29.166 ms
+84 bytes from 10.10.10.57 icmp_seq=2 ttl=255 time=7.003 ms
+84 bytes from 10.10.10.57 icmp_seq=3 ttl=255 time=17.776 ms
+84 bytes from 10.10.10.57 icmp_seq=4 ttl=255 time=7.543 ms
+
+PC2>
+
+[R4 10.10.10.57 -> PC2 10.10.10.58 — Inbound Blocked Inline by Sig 2004:0]
+ping 10.10.10.58 repeat 4
+
+Type escape sequence to abort.
+Sending 4, 100-byte ICMP Echos to 10.10.10.58, timeout is 2 seconds:
+....
+Success rate is 0 percent (0/4)
+R4#
