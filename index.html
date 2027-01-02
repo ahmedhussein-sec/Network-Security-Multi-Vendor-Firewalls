@@ -100,7 +100,7 @@
     <button class="tab" data-tab="fortigate">FortiGate HA (FGT1 / FGT2)</button>
     <button class="tab" data-tab="paloalto">Palo Alto PA-VM1</button>
     <button class="tab" data-tab="ciscoips">Cisco IPS 7.1 (IPS1)</button>
-    <button class="tab" data-tab="vpn">Exact IPsec VPN &amp; Policies</button>
+    <button class="tab" data-tab="vpn">IPsec VPN &amp; Policies</button>
     <button class="tab" data-tab="windows">Windows Server &amp; Win10</button>
     <button class="tab" data-tab="routers">Cisco ISRv1 &amp; Routers</button>
     <button class="tab" data-tab="configs">Config Viewer</button>
@@ -123,7 +123,7 @@
 
     <div class="card">
       <h2>Executive Summary</h2>
-      <p>This hands-on enterprise network security lab brings together <strong>multi-vendor next-generation firewalls</strong>, <strong>active-passive high availability</strong>, <strong>Cisco IPS 7.1 inline intrusion prevention</strong>, <strong>exact-subnet site-to-site IPsec VPN (zero <code>0.0.0.0/0</code> Phase 2 wildcards)</strong>, <strong>IPsec Remote Access Dialup VPN (FortiClient)</strong>, <strong>multi-area OSPF with MD5 authentication on <code>/31</code> links</strong>, <strong>Cisco SD-WAN edge failover (<code>ISRv1</code>)</strong>, and <strong>centralized Active Directory / DNS / NPS (RADIUS) / FSSO / IIS / Syslog services</strong> on Windows Server 2022.</p>
+      <p>This hands-on enterprise network security lab brings together <strong>multi-vendor next-generation firewalls</strong>, <strong>active-passive high availability</strong>, <strong>Cisco IPS 7.1 inline intrusion prevention</strong>, <strong>site-to-site IPsec VPN</strong>, <strong>IPsec Remote Access Dialup VPN (FortiClient)</strong>, <strong>multi-area OSPF with MD5 authentication on <code>/31</code> links</strong>, <strong>Cisco SD-WAN edge failover (<code>ISRv1</code>)</strong>, and <strong>centralized Active Directory / DNS / NPS (RADIUS) / FSSO / IIS / Syslog services</strong> on Windows Server 2022.</p>
       <div class="callout"><strong>Active Security Stack:</strong> <strong>FortiGate 7.0.9 Active-Passive HA</strong> (Area 6), <strong>Palo Alto <code>PA-VM1</code> (PAN-OS 10.1.0)</strong> (Area 8, replaced <code>SophosXG1</code>), and <strong>Cisco IPS 7.1(11)E4 (<code>IPS1</code>)</strong> deployed <strong>inline</strong> in Area 5 (<code>R4[Fa0/0] ↔ IPS1[Gi0/0–Gi0/1] ↔ S1[e0/0]</code>, OOB IDM GUI at <code>192.168.122.104</code>) with live signature <code>2004:0</code> blocking &amp; Event Action Rule <code>ALLOW_AREA5_OUT</code>.</div>
     </div>
 
@@ -160,7 +160,7 @@
           <tr><td><strong>Area 5 (Inline IPS)</strong></td><td><code>R4</code>, <code>IPS1</code>, <code>NAT4</code>, <code>S1</code>, <code>PC2</code></td><td>LAN <code>10.10.10.56/29</code> (.57/.58) · uplink <code>.114/31</code> · MGMT <code>192.168.122.104/24</code></td><td><strong>Cisco IPS 7.1 Inline (<code>pair-1</code> Gi0/0↔Gi0/1, <code>vs0</code>)</strong>, Sig <code>2004:0</code> inline drop, <code>ALLOW_AREA5_OUT</code> filter</td></tr>
           <tr><td><strong>Area 6 (HQ NGFW)</strong></td><td><code>FGT1</code>, <code>FGT2</code>, <code>S7</code>, <code>WinServer</code>, <code>SW-FGT-IN</code>, <code>PC12</code></td><td>DMZ <code>.64/29</code> (<code>WinServer</code> .66) · IN <code>.88/29</code> (<code>PC12</code> .90) · OUT <code>.116/31</code></td><td>FortiGate 7.0.9 A-P HA, LDAP, FSSO, IPsec S2S + RA-IPsec, Syslog, NTP</td></tr>
           <tr><td><strong>Area 7 (L2 Sec)</strong></td><td><code>R5</code>, <code>S2</code>, <code>S3</code>, <code>S6</code>, <code>PC3</code>, <code>PC4</code></td><td>V10 <code>.16/29</code> · V20 <code>.24/29</code> · V99 <code>192.168.99.0/24</code></td><td>Router-on-a-stick, DHCP pools, L2 security (RPVST+, DAI, Snooping)</td></tr>
-          <tr><td><strong>Area 8 (Branch NGFW)</strong></td><td><code>R8</code>, <code>PA-VM1</code>, <code>S8</code>, <code>PC5</code></td><td>IN <code>10.10.10.72/29</code> (<code>PC5</code> .74) · OUT <code>.120/31</code> · MGMT <code>192.168.122.103/24</code></td><td>Palo Alto PAN-OS 10.1.0, exact IPsec to FGT1, exact policies &amp; NAT</td></tr>
+          <tr><td><strong>Area 8 (Branch NGFW)</strong></td><td><code>R8</code>, <code>PA-VM1</code>, <code>S8</code>, <code>PC5</code></td><td>IN <code>10.10.10.72/29</code> (<code>PC5</code> .74) · OUT <code>.120/31</code> · MGMT <code>192.168.122.103/24</code></td><td>Palo Alto PAN-OS 10.1.0, Site-to-Site IPsec to FGT1, App-ID policies &amp; NAT</td></tr>
           <tr><td><strong>Area 9 (Campus)</strong></td><td><code>R7</code>, <code>S9</code>, <code>PC6</code>–<code>PC10</code></td><td>LAN <code>10.10.10.0/28</code> (.1–.6) · uplink <code>.122/31</code></td><td>Campus VLAN, SSHv2 VTY, login block &amp; quiet-mode ACL</td></tr>
         </tbody>
       </table>
@@ -320,7 +320,7 @@
       <tr><td><code>mgmt</code></td><td>OOB Management</td><td><code>192.168.122.103/24</code></td><td>HTTPS only (HTTP/Telnet disabled)</td><td><span class="pill ok">UP</span></td></tr>
       <tr><td><code>ethernet1/1</code></td><td>OUT (to R8 / IPsec Peer)</td><td><code>10.10.10.121/31</code></td><td>allow-ping, OSPF Area 8 (MD5), IKEv2</td><td><span class="pill ok">UP</span></td></tr>
       <tr><td><code>ethernet1/2</code></td><td>IN (Branch LAN / PC5)</td><td><code>10.10.10.73/29</code></td><td>allow-ping, OSPF passive</td><td><span class="pill ok">UP</span></td></tr>
-      <tr><td><code>tunnel.1</code></td><td>VPN (IPsec to FGT1-HQ)</td><td>unnumbered (L3)</td><td>allow-ping, exact Proxy IDs (no 0.0.0.0/0)</td><td><span class="pill ok">TUNNEL</span></td></tr>
+      <tr><td><code>tunnel.1</code></td><td>VPN (IPsec to FGT1-HQ)</td><td>unnumbered (L3)</td><td>allow-ping, Phase 2 Proxy IDs (.64/29, .88/29 ↔ .72/29)</td><td><span class="pill ok">TUNNEL</span></td></tr>
     </tbody>
       </table>
       <div class="shot-grid">
@@ -366,12 +366,12 @@
       </div>
       <figcaption><span class="fig-tag">NAT</span>PA-VM1 NAT Policies — No-NAT for VPN/Lab subnets + DIPP PAT for Branch outbound</figcaption>
     </figure>
-        <figure class="shot-card" onclick="openLightbox('screenshots/pa_07_ipsec_tunnels.png', &quot;PA-VM1 IPSec Tunnels \u2014 HQ-VPN with EXACT Phase 2 Proxy IDs (no 0.0.0.0/0)&quot;)">
+        <figure class="shot-card" onclick="openLightbox('screenshots/pa_07_ipsec_tunnels.png', &quot;PA-VM1 IPSec Tunnels \u2014 HQ-VPN LIVE UP (tunnel.1)&quot;)">
       <div class="shot-img-wrap">
-        <img src="screenshots/pa_07_ipsec_tunnels.png" alt="PA-VM1 IPSec Tunnels — HQ-VPN with EXACT Phase 2 Proxy IDs (no 0.0.0.0/0)">
+        <img src="screenshots/pa_07_ipsec_tunnels.png" alt="PA-VM1 IPSec Tunnels — HQ-VPN LIVE UP (tunnel.1)">
         <div class="zoom-hint">Click to zoom</div>
       </div>
-      <figcaption><span class="fig-tag">IPSEC</span>PA-VM1 IPSec Tunnels — HQ-VPN with EXACT Phase 2 Proxy IDs (no 0.0.0.0/0)</figcaption>
+      <figcaption><span class="fig-tag">IPSEC</span>PA-VM1 IPSec Tunnels — HQ-VPN LIVE UP (tunnel.1)</figcaption>
     </figure>
         <figure class="shot-card" onclick="openLightbox('screenshots/pa_08_ike_gateways.png', &quot;PA-VM1 IKEv2 Gateways \u2014 GW-FGT1-HQ (peer 10.10.10.117, DH14, DPD enabled)&quot;)">
       <div class="shot-img-wrap">
@@ -850,13 +850,13 @@ Total TCP packets processed since reset = 0
     </div>
   </section>
 
-  <!-- EXACT VPN & POLICIES -->
+  <!-- VPN & POLICIES -->
   <section class="panel" id="tab-vpn">
     <div class="card">
-      <h2>Site-to-Site IPsec VPN — Exact Phase 2 Selectors (NO <code>0.0.0.0/0</code>)</h2>
-      <div class="callout"><strong>Strict Selector Design:</strong> Both site-to-site VPNs (<code>FGT1 ↔ PA-VM1</code> and <code>R2 ↔ R11</code>) explicitly forbid wildcard <code>0.0.0.0/0 → 0.0.0.0/0</code> Phase 2 selectors. Only exact production subnets enter the tunnels.</div>
+      <h2>Site-to-Site IPsec VPN</h2>
+      <div class="callout"><strong>Encrypted Inter-Site Tunnels:</strong> Both site-to-site VPNs (<code>FGT1 ↔ PA-VM1</code> and <code>R2 ↔ R11</code>) encrypt inter-site traffic strictly between production subnets with tunnel-only policies and backup blackhole/discard routes.</div>
       <table>
-        <thead><tr><th>Tunnel</th><th>Peers</th><th>IKE / Auth</th><th>Phase 2 Name</th><th>Exact Local Subnet</th><th>Exact Remote Subnet</th><th>Crypto / PFS</th></tr></thead>
+        <thead><tr><th>Tunnel</th><th>Peers</th><th>IKE / Auth</th><th>Phase 2 Name</th><th>Local Subnet</th><th>Remote Subnet</th><th>Crypto / PFS</th></tr></thead>
         <tbody>
           <tr><td><strong><code>FGT1 ↔ PA-VM1</code></strong></td><td><code>10.10.10.117</code> ↔ <code>10.10.10.121</code></td><td>IKEv2 · PSK · DPD</td><td><code>Branch-DMZ</code></td><td><code>10.10.10.64/29</code> (HQ DMZ)</td><td><code>10.10.10.72/29</code> (Branch LAN)</td><td>DES/SHA1 · DH14 (vm_eval limit)</td></tr>
           <tr><td><strong><code>FGT1 ↔ PA-VM1</code></strong></td><td><code>10.10.10.117</code> ↔ <code>10.10.10.121</code></td><td>IKEv2 · PSK · DPD</td><td><code>Branch-LAN</code></td><td><code>10.10.10.88/29</code> (HQ LAN)</td><td><code>10.10.10.72/29</code> (Branch LAN)</td><td>DES/SHA1 · DH14 (vm_eval limit)</td></tr>
@@ -947,7 +947,7 @@ Total TCP packets processed since reset = 0
       <figcaption><span class="fig-tag">NAT</span>PA-VM1 — Explicit No-NAT VPN/Lab + DIPP PAT Outbound</figcaption>
     </figure>
       </div>
-      <h3>Why No <code>0.0.0.0/0</code> &amp; Strict Tunnel-Only Enforcement (No Plaintext Fallback)</h3>
+      <h3>Strict Tunnel-Only Enforcement (No Plaintext Fallback)</h3>
       <ul>
         <li><strong>Tunnel-only traffic (both directions enforced on BOTH firewalls):</strong> Explicit <strong>DENY</strong> rules and backup <strong>blackhole / discard routes</strong> block all cleartext inter-site fallback outside IPsec:
           <ul>
@@ -1439,7 +1439,7 @@ R8#
       <h2>Change Log</h2>
       <ul>
         <li><strong>2027-01-02:</strong> Restored <strong>Cisco IPS 7.1(11)E4 (<code>IPS1</code>, <code>192.168.122.104</code>)</strong> and <code>NAT4</code> inline in Area 5 (<code>R4[Fa0/0] ↔ IPS1[Gi0/0–Gi0/1, pair-1, vs0] ↔ S1[e0/0]</code>). Configured Signature <code>2004:0</code> (<code>produce-alert|deny-packet-inline</code>) and active Event Action Filter <code>ALLOW_AREA5_OUT</code> (<code>actions-to-remove deny-packet-inline</code> for <code>10.10.10.58–62</code>), verified bidirectional live inline traffic (<code>PC2 → R4</code> <code>4/4</code> allowed · <code>R4 → PC2</code> <code>0/4</code> blocked inline), and captured 6 Cisco IDM 7.3 GUI screenshots + full CLI show/event outputs.</li>
-        <li><strong>2026-12-31:</strong> Configured exact-subnet IPsec VPN (<code>Branch-DMZ</code> <code>10.10.10.64/29 ↔ 10.10.10.72/29</code>, <code>Branch-LAN</code> <code>10.10.10.88/29 ↔ 10.10.10.72/29</code>, zero <code>0.0.0.0/0</code> wildcards), migrated remote access from SSL-VPN to IPsec Dialup (<code>RA-VPN-IPsec</code>), configured exact App-ID security policies and explicit <code>No-NAT</code> + DIPP NAT on <code>PA-VM1</code>.</li>
+        <li><strong>2026-12-31:</strong> Configured Site-to-Site IPsec VPN (<code>Branch-DMZ</code> <code>10.10.10.64/29 ↔ 10.10.10.72/29</code>, <code>Branch-LAN</code> <code>10.10.10.88/29 ↔ 10.10.10.72/29</code>), migrated remote access from SSL-VPN to IPsec Dialup (<code>RA-VPN-IPsec</code>), configured App-ID security policies and explicit <code>No-NAT</code> + DIPP NAT on <code>PA-VM1</code>.</li>
         <li><strong>2026-12-28:</strong> Removed <code>SophosXG1</code> from Area 8 and replaced it with <strong>Palo Alto <code>PA-VM1</code> (PAN-OS 10.1.0)</strong>.</li>
         <li><strong>2026-12-24:</strong> Migrated all 11 IOS routers, <code>ISRv1</code>, and <code>FGT1</code> to <code>/31</code> router-to-router links with matching OSPF MD5 and NTP settings.</li>
       </ul>

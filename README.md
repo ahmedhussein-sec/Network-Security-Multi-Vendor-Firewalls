@@ -4,11 +4,11 @@
 ![FortiGate](https://img.shields.io/badge/FortiGate-7.0.9%20Active--Passive%20HA-ef4444?style=flat-square)
 ![Palo%20Alto](https://img.shields.io/badge/Palo%20Alto-PAN--OS%2010.1.0-f97316?style=flat-square)
 ![Cisco%20IPS](https://img.shields.io/badge/Cisco%20IPS-7.1%20Inline%20Sensor-0891b2?style=flat-square)
-![IPsec](https://img.shields.io/badge/IPsec%20VPN-Exact%20Subnets%20(No%200.0.0.0%2F0)-16a34a?style=flat-square)
+![IPsec](https://img.shields.io/badge/IPsec%20VPN-Site--to--Site%20%26%20Remote%20Access-16a34a?style=flat-square)
 ![Remote%20Access](https://img.shields.io/badge/Remote%20Access-IPsec%20Dialup%20(FortiClient)-0ea5e9?style=flat-square)
 ![Windows%20Server](https://img.shields.io/badge/Windows%20Server-2022%20AD%2FDNS%2FNPS%2FFSSO-0284c7?style=flat-square)
 
-A hands-on enterprise network security lab built in **GNS3** and **VMware Workstation**, integrating **FortiGate 7.0.9 Active-Passive HA**, **Palo Alto `PA-VM1` (PAN-OS 10.1.0)**, **Cisco IPS 7.1(11)E4 Inline Sensor (`IPS1`)**, **exact-subnet site-to-site IPsec VPN (zero `0.0.0.0/0` Phase 2 wildcards)**, **IPsec Remote Access Dialup VPN (`RA-VPN-IPsec` for FortiClient)**, **Cisco `ISRv1` SD-WAN edge**, **multi-area OSPF (Areas 0–9, MD5, `/31` links)**, and **Windows Server 2022 (`sec.lab`) AD / DNS / NPS (RADIUS) / FSSO / IIS / Visual Syslog**.
+A hands-on enterprise network security lab built in **GNS3** and **VMware Workstation**, integrating **FortiGate 7.0.9 Active-Passive HA**, **Palo Alto `PA-VM1` (PAN-OS 10.1.0)**, **Cisco IPS 7.1(11)E4 Inline Sensor (`IPS1`)**, **Site-to-Site IPsec VPN**, **IPsec Remote Access Dialup VPN (`RA-VPN-IPsec` for FortiClient)**, **Cisco `ISRv1` SD-WAN edge**, **multi-area OSPF (Areas 0–9, MD5, `/31` links)**, and **Windows Server 2022 (`sec.lab`) AD / DNS / NPS (RADIUS) / FSSO / IIS / Visual Syslog**.
 
 > **Interactive Portal:** Open [`index.html`](index.html) locally (or enable **GitHub Pages** on `main` / `/ (root)`) for tabbed navigation, click-to-zoom lightbox screenshots, searchable 49-node inventory, and an interactive config viewer.
 >
@@ -21,7 +21,7 @@ A hands-on enterprise network security lab built in **GNS3** and **VMware Workst
 - [3. FortiGate 7.0.9 Active-Passive HA (`FGT-HQ-HA`)](#3-fortigate-709-active-passive-ha-fgt-hq-ha)
 - [4. Palo Alto `PA-VM1` (PAN-OS 10.1.0 — Area 8)](#4-palo-alto-pa-vm1-pan-os-1010--area-8)
 - [5. Cisco IPS 7.1 Inline Sensor (`IPS1` — Area 5)](#5-cisco-ips-71-inline-sensor-ips1--area-5)
-- [6. Site-to-Site IPsec VPN (Exact Phase 2 — Zero `0.0.0.0/0`)](#6-site-to-site-ipsec-vpn-exact-phase-2--zero-00000)
+- [6. Site-to-Site IPsec VPN](#6-site-to-site-ipsec-vpn)
 - [7. Remote Access IPsec VPN (`RA-VPN-IPsec` & FortiClient)](#7-remote-access-ipsec-vpn-ra-vpn-ipsec--forticlient)
 - [8. Windows Server 2022 (`sec.lab`) & Live Audit](#8-windows-server-2022-seclab--live-audit)
 - [9. Cisco `ISRv1` SD-WAN & Routers](#9-cisco-isrv1-sd-wan--routers)
@@ -51,7 +51,7 @@ A hands-on enterprise network security lab built in **GNS3** and **VMware Workst
 | **Area 5 (Inline IPS)** | `R4`, `IPS1`, `NAT4`, `S1`, `PC2` | `10.10.10.56/29` (`.57`/`.58`) · uplink `.114/31` · MGMT `192.168.122.104/24` | **Cisco IPS 7.1 Inline (`pair-1` Gi0/0↔Gi0/1, `vs0`)**, Sig `2004:0` inline block, `ALLOW_AREA5_OUT` filter |
 | **Area 6 (HQ NGFW)** | `FGT1`, `FGT2`, `S7`, `WinServer`, `SW-FGT-IN`, `PC12` | DMZ `.64/29` (`.66`) · IN `.88/29` (`.90`) · OUT `.116/31` | FortiGate 7.0.9 A-P HA, LDAP, FSSO, IPsec S2S & RA, Syslog, NTP |
 | **Area 7 (L2 Sec)** | `R5`, `S2`, `S3`, `S6`, `PC3`, `PC4` | V10 `.16/29` · V20 `.24/29` · V99 `192.168.99.0/24` | Router-on-a-stick, DHCP pools, RPVST+, DAI, Snooping |
-| **Area 8 (Branch NGFW)** | `R8`, `PA-VM1`, `S8`, `PC5` | IN `.72/29` (`.74`) · OUT `.120/31` · MGMT `192.168.122.103/24` | Palo Alto PAN-OS 10.1.0, exact IPsec to `FGT1`, App-ID policies & NAT |
+| **Area 8 (Branch NGFW)** | `R8`, `PA-VM1`, `S8`, `PC5` | IN `.72/29` (`.74`) · OUT `.120/31` · MGMT `192.168.122.103/24` | Palo Alto PAN-OS 10.1.0, Site-to-Site IPsec to `FGT1`, App-ID policies & NAT |
 | **Area 9 (Campus)** | `R7`, `S9`, `PC6`–`PC10` | `10.10.10.0/28` · uplink `.122/31` | SSHv2 VTY, login quiet-mode ACL |
 
 ---
@@ -84,7 +84,7 @@ Replaced `SophosXG1` on **2026-12-28**. Out-of-band management is isolated on `1
 <table>
 <tr><td><img src='screenshots/pa_01_dashboard.png' width='100%' alt='PA-VM1 Dashboard'><br><sub><b>PA-VM1 Dashboard</b> — PAN-OS 10.1.0, 2 vCPU / 4 GB RAM</sub></td><td><img src='screenshots/pa_04_interfaces.png' width='100%' alt='PA-VM1 Interfaces'><br><sub><b>Interfaces</b> — ethernet1/1 (OUT), ethernet1/2 (IN), tunnel.1 (VPN)</sub></td></tr>
 <tr><td><img src='screenshots/pa_02_security_policies.png' width='100%' alt='PA-VM1 Security Policies'><br><sub><b>Security Policies</b> — Exact App-ID rules (zero any→any)</sub></td><td><img src='screenshots/pa_03_nat_policies.png' width='100%' alt='PA-VM1 NAT Policies'><br><sub><b>NAT Policies</b> — No-NAT VPN/Lab + DIPP PAT</sub></td></tr>
-<tr><td><img src='screenshots/pa_07_ipsec_tunnels.png' width='100%' alt='PA-VM1 IPsec'><br><sub><b>IPSec Tunnels</b> — HQ-VPN LIVE UP with exact Proxy IDs</sub></td><td><img src='screenshots/pa_08_ike_gateways.png' width='100%' alt='PA-VM1 IKEv2'><br><sub><b>IKEv2 Gateway</b> — GW-FGT1-HQ (peer 10.10.10.117, DH14)</sub></td></tr>
+<tr><td><img src='screenshots/pa_07_ipsec_tunnels.png' width='100%' alt='PA-VM1 IPsec'><br><sub><b>IPSec Tunnels</b> — HQ-VPN LIVE UP (tunnel.1)</sub></td><td><img src='screenshots/pa_08_ike_gateways.png' width='100%' alt='PA-VM1 IKEv2'><br><sub><b>IKEv2 Gateway</b> — GW-FGT1-HQ (peer 10.10.10.117, DH14)</sub></td></tr>
 </table>
 
 ---
@@ -108,9 +108,9 @@ Dedicated **Cisco IPS 7.1(11)E4** inline intrusion prevention sensor deployed tr
 
 ---
 
-## 6. Site-to-Site IPsec VPN (Exact Phase 2 — Zero `0.0.0.0/0`)
+## 6. Site-to-Site IPsec VPN
 
-| Tunnel | Peers | IKE | Phase 2 Selector | Exact Local | Exact Remote | Crypto | Status |
+| Tunnel | Peers | IKE | Phase 2 Selector | Local Subnet | Remote Subnet | Crypto | Status |
 |---|---|---|---|---|---|---|---|
 | `FGT1 ↔ PA-VM1` | `10.10.10.117 ↔ 10.10.10.121` | IKEv2 (PSK + DPD) | `Branch-DMZ` | `10.10.10.64/29` | `10.10.10.72/29` | DES/SHA1, DH14 | **UP** |
 | `FGT1 ↔ PA-VM1` | `10.10.10.117 ↔ 10.10.10.121` | IKEv2 (PSK + DPD) | `Branch-LAN` | `10.10.10.88/29` | `10.10.10.72/29` | DES/SHA1, DH14 | **UP** |
@@ -193,6 +193,6 @@ All 11 router startup configs, 13 VPCS configs, Cisco IPS live config/show outpu
 ## 10. Change Log
 
 - **2027-01-02:** Restored **Cisco IPS 7.1(11)E4 (`IPS1`, `192.168.122.104`)** & `NAT4` inline in Area 5 (`R4[Fa0/0] ↔ IPS1[Gi0/0–Gi0/1, pair-1, vs0] ↔ S1[e0/0]`), configured Sig `2004:0` (`produce-alert|deny-packet-inline`) + active Event Action Filter `ALLOW_AREA5_OUT`, verified live bidirectional inline enforcement (`PC2 → R4` `4/4` allowed · `R4 → PC2` `0/4` blocked inline), and added 6 Cisco IDM 7.3 GUI screenshots + full CLI show/event outputs.
-- **2026-12-31:** Migrated `FGT1` Remote Access from SSL-VPN to **IPsec Dialup (`RA-VPN-IPsec` / `RA-VPN-P2`)** for FortiClient compatibility; configured exact-subnet `FGT1 ↔ PA-VM1` IPsec VPN (zero `0.0.0.0/0`), App-ID security policies, and explicit `No-NAT` + DIPP NAT on `PA-VM1`; published sanitized repo & 16:9 LinkedIn carousel PDF.
+- **2026-12-31:** Migrated `FGT1` Remote Access from SSL-VPN to **IPsec Dialup (`RA-VPN-IPsec` / `RA-VPN-P2`)** for FortiClient compatibility; configured Site-to-Site `FGT1 ↔ PA-VM1` IPsec VPN, App-ID security policies, and explicit `No-NAT` + DIPP NAT on `PA-VM1`; published sanitized repo & 16:9 LinkedIn carousel PDF.
 - **2026-12-28:** Removed `SophosXG1` from Area 8 and replaced with **`PA-VM1` (PAN-OS 10.1.0)**.
 - **2026-12-24:** Migrated all router-to-router links to `/31` with OSPF MD5 authentication.
